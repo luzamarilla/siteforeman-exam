@@ -24,13 +24,24 @@ h1,h2,h3,h4{ font-weight:800; margin:0; }
 .page-header .sub{ margin-top:8px; font-size:14px; color:#cbd5e1; font-weight:500; }
 
 .rule-bar{
-  display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px;
+  display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;
 }
 .rule-chip{
   background:var(--bg-soft); border:1px solid var(--line); border-radius:10px;
   padding:8px 14px; font-size:13.5px; font-weight:700; color:var(--ink);
 }
 .rule-chip b{ color:var(--accent); font-weight:800; }
+
+.legend{
+  display:flex; flex-wrap:wrap; gap:16px; align-items:center;
+  border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:20px;
+  font-size:13px; background:var(--bg-soft);
+}
+.legend .lg-title{ font-weight:800; color:var(--ink); margin-right:4px; }
+.legend .lg-item{ display:flex; align-items:center; gap:7px; }
+.legend .lg-dot{ width:14px; height:14px; border-radius:4px; flex-shrink:0; }
+.legend .lg-dot.accent{ background:var(--accent); }
+.legend .lg-dot.accent2{ background:var(--accent2); }
 
 .section-title{
   font-size:19px; margin:34px 0 12px; padding-bottom:8px;
@@ -75,19 +86,36 @@ h1,h2,h3,h4{ font-weight:800; margin:0; }
 }
 .unit-head h3{ font-size:17.5px; }
 
-.two-col{ display:grid; grid-template-columns:1.3fr 1fr; gap:16px; margin-bottom:12px; }
-@media(max-width:900px){ .two-col{ grid-template-columns:1fr; } }
+.subhead{ font-size:13.5px; font-weight:800; margin:16px 0 8px; color:var(--ink); }
+.subhead.low{ color:var(--sub); }
 
-.freq-box{ border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
-.freq-box .ft{ font-size:13px; font-weight:800; margin-bottom:8px; }
-.freq-box.high .ft{ color:var(--ink); }
-.freq-box.low{ background:var(--bg-soft); }
-.freq-box.low .ft{ color:var(--sub); }
-.freq-box ul{ margin:0; padding-left:18px; }
-.freq-box li{ margin-bottom:4px; font-size:13.3px; }
-.freq-box.low li{ color:var(--sub); font-size:12.8px; }
+/* 主題卡片：深度擴充內容用 */
+.topic-card{
+  border-left:3px solid var(--line-strong); border-radius:0 8px 8px 0;
+  padding:10px 14px; margin-bottom:8px; background:#fff; border-top:1px solid var(--line);
+  border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.topic-card.low{ background:var(--bg-soft); border-left-color:var(--line); }
+.topic-card .tname{ font-weight:800; font-size:14px; margin-bottom:4px; }
+.topic-card .texp{ font-size:13.2px; margin-bottom:5px; color:var(--ink); }
+.topic-card .tnum{
+  font-size:12.6px; background:var(--accent2-bg); border-left:3px solid var(--accent2);
+  padding:5px 9px; margin:5px 0; border-radius:4px; color:#4a3a12;
+}
+.topic-card .tsrc{ font-size:11.3px; color:var(--sub); margin-top:5px; }
+.topic-card .tcaveat{
+  font-size:11.8px; color:var(--accent); font-style:italic; margin-top:5px;
+  background:var(--accent-bg); padding:4px 8px; border-radius:4px;
+}
+.conf-badge{
+  display:inline-block; font-size:10.5px; font-weight:800; border-radius:8px;
+  padding:1px 7px; margin-left:6px; vertical-align:middle;
+}
+.conf-badge.high{ background:#e7f0e9; color:#2f6b46; border:1px solid #2f6b46; }
+.conf-badge.mid{ background:var(--accent2-bg); color:var(--accent2); border:1px solid var(--accent2); }
+.conf-badge.low{ background:var(--accent-bg); color:var(--accent); border:1px solid var(--accent); }
 
-.change-box{ margin-top:10px; }
+.change-box{ margin-top:14px; }
 .pill{
   display:inline-block; font-size:11.5px; font-weight:800;
   border-radius:10px; padding:2px 10px; vertical-align:middle; margin-right:6px;
@@ -99,9 +127,14 @@ h1,h2,h3,h4{ font-weight:800; margin:0; }
 .change-list b{ color:var(--accent2); }
 
 .src-note{
-  margin-top:10px; font-size:12px; color:var(--sub); border-top:1px dashed var(--line);
+  margin-top:14px; font-size:12px; color:var(--sub); border-top:1px dashed var(--line);
   padding-top:8px;
 }
+.conf-summary{
+  margin-top:10px; font-size:12px; color:var(--sub); background:var(--bg-soft);
+  border-radius:8px; padding:10px 14px;
+}
+.conf-summary b{ color:var(--ink); }
 
 .caveat{
   font-size:12.3px; color:var(--sub); font-style:italic; margin-top:4px;
@@ -125,7 +158,20 @@ h1,h2,h3,h4{ font-weight:800; margin:0; }
 
 <div class="page-header">
   <h1>營造業工地主任評定考試｜第二類科</h1>
-  <div class="sub">應試範圍總覽＋近 10 年考古題重點分析（105–115 年）</div>
+  <div class="sub">應試範圍總覽＋近 10 年考古題重點分析（105–115 年）｜深度擴充版</div>
+</div>
+
+<div class="legend">
+  <span class="lg-title">顏色說明：</span>
+  <span class="lg-item"><span class="lg-dot accent"></span>陶紅色＝全範圍最重要、最優先看的重點</span>
+  <span class="lg-item"><span class="lg-dot accent2"></span>赭黃色＝近 2 年新出現或有變化的考點／關鍵數字，次一級優先度</span>
+  <span class="lg-item" style="color:var(--sub);">灰底無色框＝一般內容或冷門考點，不特別強調</span>
+</div>
+<div class="legend" style="margin-top:-12px;">
+  <span class="lg-title">查證信心度標記：</span>
+  <span class="lg-item"><span class="conf-badge high">高</span>官方法規／CNS標準逐字查證</span>
+  <span class="lg-item"><span class="conf-badge mid">中</span>多方交叉比對，未逐字核對原文</span>
+  <span class="lg-item"><span class="conf-badge low">低</span>查無明確數字，務必之後再查證</span>
 </div>
 
 <div class="rule-bar">
@@ -156,66 +202,280 @@ h1,h2,h3,h4{ font-weight:800; margin:0; }
   </ul>
 </div>
 
+<!-- ============ 單元一 ============ -->
 <div class="section-title"><span class="num">1</span>單元一｜營建、政府採購、品質管理、環保及勞工安全衛生法規</div>
 <div class="unit-block">
-  <div class="two-col">
-    <div class="freq-box high">
-      <div class="ft">高頻必考（近10年幾乎每場都出現）</div>
-      <ul>
-        <li>政府採購法：招標方式（公開／選擇性／限制性）、押標金不予發還情形、異議申訴期限與程序、驗收期限、履約爭議救濟、轉包分包定義與罰則、查核／公告金額門檻</li>
-        <li>營造業法：工地主任定義與職責、營造業分類（甲/乙/丙等、綜合/專業）與承攬造價限額、登記複查年限、承攬手冊、執業證回訓/廢止/換證</li>
-        <li>環保法規：噪音管制區工程罰則、營建空污防制費與圍籬設置、廢棄物清理法執行機關、水污法逕流廢水削減計畫、剩餘土石方流向管理</li>
-        <li>勞安法規：職安法定義（職災/危險性機械/工作場所）、職災通報時限、高處作業安全設施（護欄/安全網/合梯/施工架）</li>
-        <li>建築法：建照/使照申請與展期、建築物高度定義</li>
-      </ul>
-    </div>
-    <div class="freq-box low">
-      <div class="ft">冷門偶考</div>
-      <ul>
-        <li>民航法航空障礙燈規定（僅113-3出現）</li>
-        <li>綠建築／綠建材定義（113-2起才開始出現，現已轉為近年重點，見上方callout）</li>
-      </ul>
-    </div>
+
+  <div class="subhead">高頻必考（逐項深度說明）</div>
+
+  <div class="topic-card">
+    <div class="tname">1. 招標方式（公開／選擇性／限制性招標）<span class="conf-badge high">高</span></div>
+    <div class="texp">公開招標最公平公開，誰都能來投標；選擇性招標先篩過一輪合格廠商名單，再邀請他們投標，適合需要專業資格審查的案子；限制性招標則是機關自己挑廠商談，用在很急、金額小或特殊狀況。</div>
+    <div class="tnum">公告金額以上原則上應公開招標；選擇性招標常見情境為經常性採購（須先建立6家以上合格廠商名單）；限制性招標§22有16款可適用情形（如緊急事故、專屬權利、無廠商投標等）</div>
+    <div class="tsrc">法條依據：政府採購法 §18、§19、§20、§21、§22</div>
   </div>
+
+  <div class="topic-card">
+    <div class="tname">2. 押標金不予發還情形<span class="conf-badge high">高</span></div>
+    <div class="texp">投標時廠商要先繳一筆錢當保證金（押標金），表示不是隨便亂投標。如果廠商做假、借牌投標、得標後卻不簽約、或行賄採購人員，這筆錢就會被沒收。</div>
+    <div class="tnum">常見情形：虛偽文件投標、借用或冒用他人名義證件投標、得標後拒不簽約、未於期限內繳納履約保證金、對承辦人員行求不正利益等；追繳請求權時效為5年，最長不得逾15年</div>
+    <div class="tsrc">法條依據：政府採購法 §31</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">3. 異議申訴期限與程序<span class="conf-badge high">高</span></div>
+    <div class="texp">廠商覺得招標或決標過程不公平，第一步先向機關提「異議」；如果對處理結果還是不服，才能進一步向「採購申訴審議委員會」提「申訴」，這是簽約前的爭議救濟管道。</div>
+    <div class="tnum">對招標文件異議須於等標期四分之一內提出（最少10日）；對過程結果異議，通知次日起10日內、至遲不超過決標日次日起15日；機關應於收受異議次日起15日內處理；不服處理結果，於收受結果或期限屆滿次日起15日內申訴</div>
+    <div class="tsrc">法條依據：政府採購法 §75、§76</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">4. 驗收期限<span class="conf-badge mid">中</span></div>
+    <div class="texp">工程做完之後，機關要派人來檢查驗收，確認有沒有照契約做好。法規要求要「限期」辦理，不能拖著不驗，也可以先做部分驗收。</div>
+    <div class="tnum">機關應限期辦理驗收，得辦理部分驗收；由機關首長或授權人員指派人員主驗，並通知接管或使用單位會驗</div>
+    <div class="tcaveat">⚠️ 條文只寫「限期辦理」，實務常見「30日內初驗、20日內驗收」等具體天數屬子法或機關內規範疇，建議之後找官方講義確認精確天數</div>
+    <div class="tsrc">法條依據：政府採購法 §71</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">5. 履約爭議救濟<span class="conf-badge high">高</span></div>
+    <div class="texp">簽約「前」的爭議走異議、申訴；簽約「後」履約中的爭議（例如工程款怎麼算、要不要延工期）則走調解、仲裁或訴訟。調解不成，工程及技術服務類的採購，廠商要求提付仲裁時機關不能拒絕。</div>
+    <div class="tnum">履約爭議可申請調解或提付仲裁；工程及技術服務採購調解不成立、廠商提付仲裁時，機關不得拒絕</div>
+    <div class="tsrc">法條依據：政府採購法 §85-1至§85-4</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">6. 轉包與分包定義與罰則<span class="conf-badge high">高</span></div>
+    <div class="texp">轉包是把整個工程或主要部分整包丟給別人做，自己完全不管，這是違法的；分包是把非主要、次要的部分交給其他廠商做，但得標廠商還是要負責，這是合法的。</div>
+    <div class="tnum">轉包＝應自行履行的全部或主要部分交由他人代為履行（違法）；分包＝經報備、非主要部分交由他人履行（合法，分包廠商與得標廠商就分包部分連帶負瑕疵擔保責任）；轉包經查獲可終止解除契約、沒收保證金，並依情節輕重停權3個月至3年</div>
+    <div class="tsrc">法條依據：政府採購法 §65、§66、§67、§101、§103</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">7. 查核金額／公告金額門檻（死記題）<span class="conf-badge high">高</span></div>
+    <div class="texp">這是政府採購案「金額分級」的門檻，金額越大，程序監督就越嚴格。這組數字是考試常考的死記題。</div>
+    <div class="tnum">公告金額（工程/財物/勞務）＝新台幣150萬元；查核金額＝工程及財物採購5,000萬元、勞務採購1,000萬元；巨額採購＝工程2億元、財物1億元、勞務2,000萬元（112年1月1日生效最新標準）</div>
+    <div class="tsrc">法條依據：政府採購法 §12、§13、§47</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">8. 工地主任的法定定義與職責範圍<span class="conf-badge high">高</span></div>
+    <div class="texp">工地主任是營造公司派到工地現場，負責日常施工管理的人，是工地的「現場總管」，跟負責簽證圖說的「專任工程人員」是不同角色。</div>
+    <div class="tnum">定義＝受聘於營造業，擔任所承攬工程之工地事務及施工管理之人員；職責含依施工計畫按圖施工、按日填寫施工日誌、工地人員機具材料管理、勞安督導與環境維護、緊急異常狀況通報等</div>
+    <div class="tsrc">法條依據：營造業法 §3第10款（定義）、§32（職責）</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">9. 營造業分類（甲／乙／丙級）與承攬造價限額<span class="conf-badge high">高</span></div>
+    <div class="texp">綜合營造業（整體工程管理，分甲乙丙三級）vs 專業營造業（只做特定專項工程，例如帷幕牆、擋土支撐）。等級越高承攬上限越高，甲等不受限制。</div>
+    <div class="tnum">丙等承攬造價限額2,700萬元（限建物高度21公尺以下）；乙等9,000萬元（限高度36公尺以下）；甲等承攬造價限額為資本額10倍，工程規模不受限制；專業營造業同樣資本額10倍為限額，不限規模</div>
+    <div class="tsrc">法條依據：營造業法 §6、§7；營造業承攬工程造價限額工程規模範圍申報淨值及一定期間承攬總額認定辦法 §4、§5</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">10. 營造業登記的複查年限<span class="conf-badge high">高</span></div>
+    <div class="texp">營造業拿到執照後不是永久有效，主管機關會定期回頭檢查這家公司是不是還符合資格（例如資本額、專任工程人員有沒有異動）。</div>
+    <div class="tnum">自領得營造業登記證書之日起，每滿5年應申請複查</div>
+    <div class="tsrc">法條依據：營造業法 §17第1項</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">11. 承攬手冊<span class="conf-badge high">高</span></div>
+    <div class="texp">像這家營造公司的「工程履歷本」，每接一個工程就要登記上去，完工後也要送回主管機關註記，用來追蹤這家公司做過哪些案子、有沒有獎懲紀錄。</div>
+    <div class="tnum">內容應含登記證書字號、負責人及專任工程人員簽名蓋章、獎懲事項、工程記載及異動事項；開工時登記，竣工後送交主管機關註記</div>
+    <div class="tsrc">法條依據：營造業法 §19、§42</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">12. 工地主任執業證回訓／廢止／換證規定<span class="conf-badge high">高</span></div>
+    <div class="texp">考到工地主任執業證不是一勞永逸，每隔一段時間要回去上課「回訓」補新知識；如果被懲處次數太多、累計停業時間過長，執業證會被吊銷。</div>
+    <div class="tnum">每逾4年應取得最近4年內回訓證明（回訓總時數32小時：營建管理法令4小時、專業工程實務22小時、環保及職安課程4小時、工地治安及防災2小時）；換證應於效期屆滿前3個月申請，換發後有效期自屆滿翌日起算4年；受停止執行業務處分累計滿3年者廢止執業證，廢止之日起5年內不得重新申請</div>
+    <div class="tsrc">法條依據：營造業法 §31、§62；營造業工地主任評定回訓及管理辦法 §7</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">13. 噪音管制區工程罰則<span class="conf-badge high">高</span></div>
+    <div class="texp">在政府劃定的噪音管制區裡面施工，聲音不能超過標準，而且動用某些吵的機具（像打樁機）要先申請許可證才能用，不然會被罰錢還可能被要求停工。</div>
+    <div class="tnum">違反噪音管制標準經限期改善仍未符合者，處新台幣1.8萬至18萬元罰鍰，並得令其停工；未依規定取得許可證即設置操作噪音設施者，同樣處1.8萬至18萬元罰鍰，並應立即停工</div>
+    <div class="tsrc">法條依據：噪音管制法 §9、§10、§24、§25</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">14. 營建空污防制費與圍籬設置規定<span class="conf-badge high">高</span></div>
+    <div class="texp">工地會揚塵，規模夠大的工地要繳一筆「空污費」做為防制經費，而且工地周圍要圍起實體圍籬，避免灰塵、噪音外洩，圍籬高度依工程等級有不同規定。</div>
+    <div class="tnum">施工面積未達1萬平方公尺、工期未達1年、費額未達2,000元三項條件同時符合才免繳（只要其中一項達門檻即須繳費）；第一級營建工程圍籬高度不得低於2.4公尺（防溢座20公分），第二級不得低於1.8公尺（防溢座10公分）；臨接道路8公尺以下或工期未滿3個月得設簡易圍籬</div>
+    <div class="tsrc">法條依據：營建工程空氣污染防制設施管理辦法 §3、§4、§6</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">15. 廢棄物清理法的執行機關<span class="conf-badge high">高</span></div>
+    <div class="texp">一般廢棄物（非工地產生的營建廢棄物，指一般垃圾）的清運處理，由地方環保單位負責，不同層級的地方政府分工不太一樣。</div>
+    <div class="tnum">執行機關為直轄市環境保護局、縣（市）環境保護局及鄉（鎮、市）公所；直轄市由市環保局處理，縣轄部分由鄉鎮市公所負責回收清除、縣環保局負責處理</div>
+    <div class="tsrc">法條依據：廢棄物清理法 §5</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">16. 水污染防治法逕流廢水削減計畫<span class="conf-badge mid">中</span></div>
+    <div class="texp">工地下雨會有帶著泥沙的髒水（逕流廢水）流出工地，污染附近水溝或河川，規模較大的工地開工前要先寫一份處理計畫書送審核准，通常會設沉砂池先讓泥沙沉澱再排放。</div>
+    <div class="tnum">屬空污法「第一級營建工程」（建築、道路、隧道、管線、橋樑、區域開發等）或依環評法應辦理環評的開發案，須施工前檢具削減計畫報核；沉砂池總設計容量應為工地總面積乘以0.025公尺以上</div>
+    <div class="tcaveat">⚠️ 規模門檻主要以「工程類別」而非單一面積數字判定，若考題問精確面積門檻建議另查地方環保局公告</div>
+    <div class="tsrc">法條依據：水污染防治法 §18、§19、§22等；水污染防治措施及檢測申報管理辦法 §10</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">17. 剩餘土石方流向管理<span class="conf-badge mid">中</span></div>
+    <div class="texp">工地挖出來的多餘土方不能隨便亂倒，要申報流向、送到合法的土資場，政府有一套系統追蹤這些土方去哪裡了，避免被偷倒山坡地或農地造成污染。</div>
+    <div class="tnum">採兩階段申報制度（基本資料表申報查核＋月報表申報查核）；開工前須向營建剩餘土石方資訊服務中心申報，系統自動產出流向編號；建築工程應自行覓妥合法收容處理場所並取得同意文件後才能產出土方</div>
+    <div class="tsrc">法條依據：營建剩餘土石方處理方案（行政院函頒）；公共工程及公有建築工程營建剩餘土石方交換利用作業要點</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">18. 職安法「職災」「危險性機械」「工作場所」定義<span class="conf-badge high">高</span></div>
+    <div class="texp">職災是指因工作環境或作業活動造成的疾病、傷害、失能或死亡；工作場所是雇主能實際支配管理的地方；危險性機械則是特別列管、要經檢查合格才能用的高風險機具。</div>
+    <div class="tnum">危險性機械如固定式起重機吊升荷重3公噸以上、堆高式起重機1公噸以上、移動式起重機3公噸以上，皆須經檢查合格才可使用</div>
+    <div class="tsrc">法條依據：職業安全衛生法 §2（職災、工作場所定義）、§16（危險性機械）</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">19. 職災通報時限<span class="conf-badge high">高</span></div>
+    <div class="texp">工地出事故不是自己處理完就好，符合一定嚴重程度的事故，雇主要在很短時間內通報勞動檢查機構，不然會被罰錢。</div>
+    <div class="tnum">發生死亡災害、罹災3人以上、罹災1人以上且需住院治療，須於8小時內通報；未依規定通報處新台幣3萬至30萬元罰鍰，並公布雇主姓名</div>
+    <div class="tsrc">法條依據：職業安全衛生法 §37</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">20. 高處作業安全設施規定（考試熱門數字題）<span class="conf-badge high">高</span></div>
+    <div class="texp">工人在高的地方作業很容易摔下來，法規對護欄多高、要不要裝安全網、能不能用合梯、施工架怎麼搭都有具體規範，這些數字是考試熱門考點。</div>
+    <div class="tnum">護欄上欄杆高度須90公分以上，上下開口距離不得大於55公分；護欄前方2公尺內不得堆放物料或使用梯凳作業；施工架工作台2公尺以上，最上層應滿舖並設90公分以上護欄；安全網杆柱間距不超過1.5公尺、網目不超過15平方公分</div>
+    <div class="tsrc">法條依據：營造安全衛生設施標準 §19、§20、§39等</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">21. 建照／使照申請流程與展期規定<span class="conf-badge high">高</span></div>
+    <div class="texp">領到建照後不能拖著不動工，要在期限內開工；如果因故沒辦法準時開工或完工，可以申請展延，但都只能展延一次。蓋完後要申請使用執照，主管機關會派人來現場勘驗。</div>
+    <div class="tnum">領得建照或雜項執照後應於6個月內開工，逾期得申請展期1次、期限3個月；建築期限內未能完工，得申請展期1次、期限1年；使用執照申請後，機關應於10日內派員查驗完竣（供公眾使用建築物得展延至20日）</div>
+    <div class="tsrc">法條依據：建築法 §54（開工展期）、§53（建築期限展期）、§70（使用執照）</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">22. 建築物高度的法定定義<span class="conf-badge high">高</span></div>
+    <div class="texp">建築物高度不是隨便目測，法規規定要從基地地面往上量到建築物最高部分的垂直距離，而且高度還會受面前道路寬度限制，這是為了避免建物壓迫感太重、影響採光通風。</div>
+    <div class="tnum">高度＝自基地地面計量至建築物最高部分之垂直高度；高度不得超過面前道路寬度的1.5倍加6公尺；另有依3.6:1斜率投影陰影面積限制公式（As≦L×Sw/2，且H≦3.6(Sw+D)）</div>
+    <div class="tsrc">法條依據：建築技術規則建築設計施工編 §1（用語定義）、第2章一般設計通則</div>
+  </div>
+
+  <div class="subhead low">冷門偶考</div>
+
+  <div class="topic-card low">
+    <div class="tname">23. 民航法航空障礙燈規定<span class="conf-badge mid">中</span></div>
+    <div class="texp">蓋很高的建築物可能會擋到飛機航線或讓飛行員看不清楚，所以夠高的建物要裝紅色警示燈和標誌，晚上讓飛機看得到，避免撞上。</div>
+    <div class="tnum">建築物或其他設施（含附屬物）總高度達60公尺以上者，應設置航空障礙標誌與障礙燈；未滿60公尺但位於機場周邊、經民航局評估影響飛航安全者，也須裝設</div>
+    <div class="tsrc">法條依據：民用航空法（相關授權條文）；航空障礙物標誌與障礙燈設置標準</div>
+  </div>
+
+  <div class="topic-card low">
+    <div class="tname">24. 綠建築／綠建材定義<span class="pill top" style="margin-left:6px;">近2年新增重點</span><span class="conf-badge low">低</span></div>
+    <div class="texp">綠建材是製造使用過程對環境負擔小、對人體健康無害的建材，分四大類：生態（天然材料如竹材、再生林木）、健康（低甲醛、低揮發性有機物）、高性能（隔音防水節能表現好）、再生（回收廢棄物做的建材）。綠建築整體評估建物節能節水生態健康等九大指標，通過門檻才拿到綠建築標章。</div>
+    <div class="tnum">四大分類＝生態、健康、高性能、再生；「日常節能指標」與「水資源指標」為必要門檻指標（未通過無法取得標章）；一般住宿類建築水資源指標（節水率WR）須低於0.8才符合綠建築獎勵水準；水資源計算基準以每人每日生活用水量250公升為衡量標準</div>
+    <div class="tcaveat">⚠️ 雨水貯留與生活雜排水（中水）回收再利用率的精確百分比門檻查無明確公開數字，建議之後找官方EEWH評估手冊原文或授課講義確認</div>
+    <div class="tsrc">依據：綠建材標章、綠建築標章屬內政部國土管理署／建研所行政規範（EEWH評估手冊），非單一法律條文</div>
+  </div>
+
+  <div class="callout" style="margin-top:16px;">
+    <h4 style="color:var(--sub);">附：單元十三｜工地治安</h4>
+    <div class="topic-card" style="background:#fff;">
+      <div class="tname">25. 緊急應變管理計畫<span class="conf-badge mid">中</span></div>
+      <div class="texp">工地遇火災、倒塌、工安意外等緊急狀況時，「先蒐集資訊判斷風險、再靠平常演練讓大家熟悉逃生和救援流程、最後靠一套組織架構分工執行」的整套準備計畫，目的是把出事時的傷害降到最低。</div>
+      <div class="tnum">應變組織架構須明訂各級人員角色權責、通報、現場搶救、醫療救援、消防、人員疏散及災區再進入等步驟；逃生規劃至少應規劃2條疏散路線及2處集合地點並定期檢查保持暢通；應定期舉辦演練</div>
+      <div class="tsrc">依據：職業安全衛生法相關授權子法「緊急應變措施技術指引」（勞動部函頒）</div>
+    </div>
+    <div class="topic-card" style="background:#fff;">
+      <div class="tname">26. 工地竊案防竊具體措施<span class="conf-badge mid">中</span></div>
+      <div class="texp">工地常會被偷建材、工具、機具，防範措施包括門禁管制、監視器覆蓋重點區域、材料進出帳冊盤點紀錄、夜間警衛巡邏、加強照明、圍籬管制人車進出。</div>
+      <div class="tcaveat">⚠️ 查無單一法條規定具體措施項目，屬工地主任職能訓練課程「工地治安」（220小時課程中2小時）教學實務內容</div>
+      <div class="tsrc">依據：無特定法條，屬營造業工地主任職能訓練課程實務範疇</div>
+    </div>
+    <p class="caveat" style="margin-top:4px;">⚠️ 分類模糊點：「緊急應變管理計畫」題目在單元一與單元十三邊界不清，各場歸類略有出入，讀書時建議把這兩單元的法規/應變題一起準備，不用嚴格切分。</p>
+  </div>
+
   <div class="change-box">
     <span class="pill new">近2年變化</span>
     <ul class="change-list">
-      <li><b>綠建材/綠建築考點新增</b>：114-1（Q36-37雨水利用率、綠建材種類）、114-2、115-1（Q10生活雜排水回收利用率）陸續出現</li>
+      <li><b>綠建材/綠建築考點新增</b>：114-1（Q36-37雨水利用率、綠建材種類）、114-2、115-1（Q10生活雜排水回收利用率）陸續出現，105-113幾乎未見</li>
       <li><b>複選題密集化</b>：111-2/112-1起零星出現，114-2出現連續3題複選（Q27-29），密度較過去明顯提高</li>
       <li><b>仲裁／訴訟細節加深</b>：113-1、113-3、115-1都出現「撤銷仲裁裁決之訴」「仲裁人迴避事由」等偏程序細節題目</li>
       <li>113-2出現連續情境題組（Q33-39、48），屬單場實驗性變化，之後未完全延續</li>
     </ul>
   </div>
-  <div class="callout" style="margin-top:14px;">
-    <h4 style="color:var(--sub);">附：單元十三｜工地治安</h4>
-    <p style="font-size:13.5px; margin:0 0 6px;">每場固定約 <b>1 題</b>「緊急應變管理計畫」（資訊蒐集項目、演練要領、逃生定義、應變組織架構）。冷門：工地竊案防竊具體措施（僅108-3、109-3）。114-115 無明顯變化，題量恆定。</p>
-    <p class="caveat">⚠️ 分類模糊點：「緊急應變管理計畫」題目在單元一與單元十三邊界不清，各場歸類略有出入，讀書時建議把這兩單元的法規/應變題一起準備，不用嚴格切分。</p>
-  </div>
-  <div class="src-note">資料來源：yamol.tw「工地主任第二類科」題庫，105-1～115-2 逐場比對；WebSearch 未找到專門二手趨勢分析文章，變化重點為逐場比對後歸納。</div>
+
+  <div class="conf-summary"><b>查證信心度：</b>第1-15、18-22項為政府採購法/營造業法/噪音管制法/空污防制設施管理辦法/廢清法/職安法/營造安全衛生設施標準/建築法條文原文，數字可信度高；第16、17、23項屬中等信心度（有官方資料但細節較零散）；第24、25、26項信心度較低或無單一法條，已誠實標註不瞎猜數字。</div>
+
+  <div class="src-note">資料來源：yamol.tw「工地主任第二類科」題庫，105-1～115-2逐場比對（考古題部分）；全國法規資料庫law.moj.gov.tw（法規內容部分，2026-08-13深度查證）。</div>
 </div>
 
+<!-- ============ 單元二 ============ -->
 <div class="section-title"><span class="num">2</span>單元二｜工程圖說判識</div>
 <div class="unit-block">
-  <div class="two-col">
-    <div class="freq-box high">
-      <div class="ft">高頻必考</div>
-      <ul>
-        <li>比例尺判讀與計算</li>
-        <li>高低壓電氣單線圖符號判讀</li>
-        <li>道路縱斷面圖／橫斷面圖標示</li>
-        <li>給排水管線顏色／污水管線標示</li>
-        <li>剖面圖、立面圖、平面圖定義與判讀</li>
-        <li>鋼筋符號標稱寫法（如 D13@15）</li>
-      </ul>
-    </div>
-    <div class="freq-box low">
-      <div class="ft">冷門偶考</div>
-      <ul>
-        <li>弱電昇位圖繪製標準（僅108-2、111-3、113-2）</li>
-        <li>道路護欄立面詳圖（僅105-3）</li>
-      </ul>
-    </div>
+
+  <div class="subhead">高頻必考</div>
+
+  <div class="topic-card">
+    <div class="tname">1. 比例尺判讀與計算<span class="conf-badge high">高</span></div>
+    <div class="texp">圖上畫的都是縮小版的實物，比例尺就是縮小的倍數。1/50 代表圖上1公分等於實際50公分（0.5公尺）；1/100代表圖上1公分等於實際100公分（1公尺）。</div>
+    <div class="tnum">換算公式：實際長度＝圖上量測長度×比例尺分母；常見比例尺1/50、1/100、1/200</div>
+    <div class="tsrc">依據：製圖通則常識，非特定法規條文</div>
   </div>
+
+  <div class="topic-card">
+    <div class="tname">2. 高低壓電氣單線圖符號判讀<span class="conf-badge mid">中</span></div>
+    <div class="texp">單線圖把三相配電線路簡化成一條線，方便看整個電力系統的連接關係。常見符號有斷路器（方塊帶叉）、刀型開關、變壓器（兩個相切的圓）、比壓器/比流器、避雷器等。</div>
+    <div class="tnum">低壓為600V以下；高壓為超過600V至22,800V；特高壓為超過22,800V</div>
+    <div class="tsrc">依據：電壓分界依「用戶用電設備裝置規則」精神（600V分界）；特高壓分界數字為二手資料整理，建議再核對條文原文</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">3. 道路縱斷面圖／橫斷面圖標示<span class="conf-badge mid">中</span></div>
+    <div class="texp">縱斷面圖是把道路「沿行進方向攤平」畫出來，看的是道路高低起伏（坡度、豎曲線、涵洞等）；橫斷面圖是在某一點「垂直切開」道路，看的是該點的車道寬、路肩、路拱坡度、邊坡等構造。</div>
+    <div class="tnum">縱斷面圖水平比例尺不得小於1/5000，橫斷面圖不得小於1/500</div>
+    <div class="tsrc">依據：市區道路及附屬工程設計規範（原則性引用，建議核對最新版條號）</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">4. 給排水管線顏色／污水管線標示<span class="conf-badge mid">中</span></div>
+    <div class="texp">管線常用顏色區分用途，方便維修人員快速辨識，不用逐條拆管確認。</div>
+    <div class="tnum">給水冷水管慣用藍色、熱水管慣用紅色；污水管渠（塑膠管材）依法應為橘紅色；雨水管線慣用淺綠色；雜排水管慣用黑色；特殊排水管慣用藍色</div>
+    <div class="tcaveat">⚠️ 污水管橘紅色明訂於法規，其餘顏色屬業界慣例，非全國統一法規明文，須以個案圖例為準</div>
+    <div class="tsrc">依據：下水道用戶排水設備標準 §32（污水管部分）</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">5. 剖面圖、立面圖、平面圖的定義與判讀差異<span class="conf-badge high">高</span></div>
+    <div class="texp">三種圖是從不同角度看同一棟建築。平面圖是「由上往下俯視」，看房間配置與牆位；立面圖是「從正面水平方向看」，看外觀造型、開窗與樓層高度；剖面圖是「假想切一刀」，看內部樓板、樑柱等垂直構造。</div>
+    <div class="tnum">平面圖＝俯視、立面圖＝側視外觀、剖面圖＝切開看內部構造</div>
+    <div class="tsrc">依據：建築製圖通則常識，非特定法規條文</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">6. 鋼筋符號標稱寫法（如 D13@15）<span class="conf-badge high">高</span></div>
+    <div class="texp">D13@15是在告訴工人「用哪種粗細的鋼筋、每隔多遠排一根」。D代表竹節鋼筋（表面有節紋增加抓地力），後面數字是標稱號數（對應實際直徑），@後面數字是排列的中心間距。</div>
+    <div class="tnum">D10標稱直徑9.53mm、D13為12.7mm、D16為15.9mm；@15通常代表間距15公分</div>
+    <div class="tsrc">依據：CNS 560「鋼筋混凝土用鋼筋」標稱直徑對照表</div>
+  </div>
+
+  <div class="subhead low">冷門偶考</div>
+
+  <div class="topic-card low">
+    <div class="tname">7. 弱電昇位圖繪製標準<span class="conf-badge low">低</span></div>
+    <div class="texp">「弱電」相對於強電（一般供電），指電壓電流很小的訊號類線路，如網路、監視器、電話、門禁、對講機、消防警報等。「昇位圖」畫出這些管線在建築物各樓層垂直方向（如管道間）的配置走向。</div>
+    <div class="tcaveat">⚠️ 查無專門規範「弱電昇位圖繪製標準」的明確法規條文，屬工程實務常識整理</div>
+  </div>
+
+  <div class="topic-card low">
+    <div class="tname">8. 道路護欄立面詳圖<span class="conf-badge mid">中</span></div>
+    <div class="texp">道路護欄是設置在路側或分隔島、防止車輛偏離衝出的安全設施，立面詳圖畫出護欄「正面看」的樣子，包括柱間距、高度、樣式等施工尺寸。</div>
+    <div class="tnum">國道中央分隔島常用混凝土護欄高度為81公分與107公分兩種，柱間距等其他細節數字本次未查到明確條文</div>
+  </div>
+
   <div class="change-box">
     <span class="pill new">近2年變化（信心度較低）</span>
     <ul class="change-list">
@@ -223,66 +483,156 @@ h1,h2,h3,h4{ font-weight:800; margin:0; }
     </ul>
     <p class="caveat">⚠️ 這項觀察可信度較低——可能是近兩年真的圖片題變多，也可能只是研究過程後段比對得比較仔細所致，建議讀書時當作「近年圖表判讀題偏多，加強讀圖」的中性提醒，不要當成確定趨勢。</p>
   </div>
-  <div class="src-note">資料來源：同上，各場 Q11-13 題號區間整理。</div>
+
+  <div class="src-note">資料來源：yamol.tw逐場比對（考古題部分）；製圖通則、CNS 560、下水道用戶排水設備標準等（法規內容部分，2026-08-13深度查證）。</div>
 </div>
 
+<!-- ============ 單元三 ============ -->
 <div class="section-title"><span class="num">3</span>單元三｜工程材料檢測及判識</div>
 <div class="unit-block">
-  <div class="two-col">
-    <div class="freq-box high">
-      <div class="ft">高頻必考</div>
-      <ul>
-        <li>竹節鋼筋規格（節距、節高、標稱直徑對應關係）</li>
-        <li>電銲條編號判讀（E7016 等，含各位數字意義）</li>
-        <li>混凝土坍度試驗、非破壞性檢驗方法（反彈錘、超音波）</li>
-        <li>統一土壤分類法（USCS）與 CBR 試驗</li>
-        <li>瀝青混凝土馬歇爾穩定值試驗</li>
-        <li>鋼筋可焊性（CNS 560）</li>
-        <li>高性能／高強度／優生混凝土配比原則</li>
-      </ul>
-    </div>
-    <div class="freq-box low">
-      <div class="ft">冷門偶考</div>
-      <ul>
-        <li>天然石材分類：羅馬崗石（僅113-3）</li>
-        <li>鈷60輻射半衰期計算（僅109-3）</li>
-        <li>綠混凝土／再生粒料摻配比例（僅113-3，與綠建築趨勢呼應）</li>
-      </ul>
-    </div>
+
+  <div class="subhead">高頻必考</div>
+
+  <div class="topic-card">
+    <div class="tname">1. 竹節鋼筋規格<span class="conf-badge high">高</span></div>
+    <div class="texp">竹節鋼筋表面有像竹節一樣的凸起節紋，能增加鋼筋和混凝土之間的抓附力。規格看三個數字：節距、節高、標稱直徑（換算成圓形斷面的假想直徑）。</div>
+    <div class="tnum">常見規格D10～D39（標稱直徑約9.53mm～39.1mm），編號採近似公制直徑命名（D13＝12.7mm）</div>
+    <div class="tsrc">依據：CNS 560「鋼筋混凝土用鋼筋」</div>
   </div>
+
+  <div class="topic-card">
+    <div class="tname">2. 電銲條編號判讀（例如 E7016）<span class="conf-badge high">高</span></div>
+    <div class="texp">E代表電銲條（Electrode）；前兩碼數字（如70）代表銲道最低抗拉強度（千磅/平方英寸）；第三碼代表可施工姿勢（1＝全姿勢皆可銲）；最後一碼代表藥皮種類與適用電流。</div>
+    <div class="tnum">E7016中「70」＝最低抗拉強度70,000psi（約480MPa）；「1」＝全姿勢；「6」＝低氫鉀型藥皮，可交流／直流施銲</div>
+    <div class="tsrc">依據：AWS A5.1（美國銲接學會標準），台灣對應標準CNS 13719被覆電弧銲條分類</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">3. 混凝土坍度試驗＋非破壞性檢驗（反彈錘、超音波）<span class="conf-badge high">高</span></div>
+    <div class="texp">坍度試驗測「新拌混凝土有多稀、多好施工」，坍度數字愈大代表愈稀、愈好流動。反彈錘法／超音波法則是不打壞混凝土就能推測強度的方法：反彈錘敲表面看反彈力道判斷表面硬度；超音波打進內部測穿透速度判斷內部密實度、能抓內部空洞裂縫。</div>
+    <div class="tnum">坍度試驗依CNS 1176辦理，容許誤差常依設計坍度分級（≤50mm時±15mm，50~100mm時±25mm，>100mm時±40mm）；反彈錘法只反映表層1~3mm，合併兩法可將誤差縮小到約±10%以內</div>
+    <div class="tsrc">依據：CNS 1176（坍度試驗）；反彈錘法對應ASTM C805；超音波法為業界通用技術整理</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">4. 統一土壤分類法USCS＋CBR試驗<span class="conf-badge high">高</span></div>
+    <div class="texp">USCS把土壤依顆粒粗細和特性分類，用兩個英文字母代號命名。CBR試驗測「土壤能承受多少壓力而不被壓垮」，常用於判斷道路路基、機場跑道地基夠不夠硬。</div>
+    <div class="tnum">G＝礫石、S＝砂、M＝無機沉泥、C＝無機黏土；W＝級配優良、P＝級配不良、H＝高塑性（液性限度≥50%）、L＝低塑性（&lt;50%），組合如GW＝優良級配礫石、CH＝高塑性黏土；CBR值＝土壤壓力÷標準碎石壓力×100%</div>
+    <div class="tsrc">依據：Unified Soil Classification System（國際通用系統）；CNS 12382（CBR試驗）</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">5. 瀝青混凝土馬歇爾穩定值試驗<span class="conf-badge mid">中</span></div>
+    <div class="texp">瀝青混凝土配合設計最常用的測試，目的是找出最適合的瀝青用量，並確認做出來的成品夠不夠穩固。把圓柱試體放進機器側向擠壓，測出能承受的最大力量（穩定值）和變形量（流值）。</div>
+    <div class="tnum">目的＝找最佳瀝青含量＋評估穩定值與流值；用於配合設計與工地品質查驗</div>
+    <div class="tsrc">依據：美國瀝青協會MS-2手冊；未查到單一CNS條文逐字定義合格門檻數字</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">6. 鋼筋可焊性（CNS 560）<span class="conf-badge high">高</span></div>
+    <div class="texp">不是所有鋼筋都能直接電焊，化學成分沒控制好，焊完遇熱冷卻可能變脆易斷。CNS 560特別規範「可銲鋼筋」（型號加W），適合用在SRC結構銲接接頭。</div>
+    <div class="tnum">常見可銲規格SD280W、SD420W、SD550W；無W標示者需經確認銲接程序合格才能施銲</div>
+    <div class="tsrc">依據：CNS 560「鋼筋混凝土用鋼筋」2018年修訂版新增可銲鋼筋規定</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">7. 高性能／高強度／優生混凝土配比原則<span class="conf-badge mid">中</span></div>
+    <div class="texp">「高強度混凝土」重點在抗壓強度數字夠高；「高性能混凝土」除強度外還要求施工性、耐久性、體積穩定性；「優生混凝土」查無明確官方定義，需謹慎引用、建議跟講義確認是否為特定用語。</div>
+    <div class="tnum">高強度混凝土一般指抗壓強度大於420kgf/cm²；高性能混凝土設計強度常見級距280、350、420、560、700kgf/cm²</div>
+    <div class="tsrc">依據：公開技術文章與中華民國結構工程學會相關資料（二手整理）</div>
+  </div>
+
+  <div class="subhead low">冷門偶考</div>
+
+  <div class="topic-card low">
+    <div class="tname">8. 天然石材分類：羅馬崗石<span class="conf-badge mid">中</span></div>
+    <div class="texp">查證後發現一個重要落差——<b>羅馬崗石其實是人造石，不是天然石材</b>，用約95%回收大理石碎料加樹脂黏合、機械加壓製成，常做戶外地磚、洗手台。如果考題把它列在「天然石材分類」下，可能是在考「人造石vs天然石材」的混淆陷阱。</div>
+    <div class="tcaveat">⚠️ 這項查證結果跟考題分類項目本身有出入，務必核對原始講義的出題角度，避免和查到的資訊矛盾</div>
+  </div>
+
+  <div class="topic-card low">
+    <div class="tname">9. 鈷60輻射半衰期計算<span class="conf-badge high">高</span></div>
+    <div class="texp">鈷60是人造放射性同位素，工業上用它發出的伽馬射線檢測焊道或厚鋼板內部有沒有裂縫、氣孔，原理類似照X光但穿透力更強。</div>
+    <div class="tnum">半衰期約5.27年；衰變放出兩道伽馬射線，能量約1.17MeV及1.33MeV</div>
+  </div>
+
+  <div class="topic-card low">
+    <div class="tname">10. 綠混凝土／再生粒料摻配比例<span class="conf-badge mid">中</span></div>
+    <div class="texp">再生粒料是把拆除的舊混凝土、廢磚塊打碎篩選後可再利用的骨材，用它取代部分天然砂石去拌製新混凝土，就是「綠混凝土」概念。</div>
+    <div class="tnum">申請「再生綠建材標章」需檢附再生材料種類、來源、摻配比率（重量百分比）等資訊送審；未查到單一CNS條文明訂「摻配比例上限」具體百分比</div>
+    <div class="tsrc">依據：內政部綠建材標章「再生綠建材」評估要項公開資料</div>
+  </div>
+
   <div class="change-box">
     <span class="pill new">近2年變化</span>
     <ul class="change-list">
       <li><b>同一概念連續多角度命題</b>：114-3出現Q43-45三題連續圍繞「混凝土強度效益與骨材粒徑關係」不同角度出題，過去多為單題單點記憶型</li>
-      <li>114-2 出現的 USCS 土壤分類細節題偏學術化、技術性偏刁鑽</li>
+      <li>114-2 出現的USCS土壤分類細節題偏學術化、技術性偏刁鑽</li>
       <li>技術計算題（土壤孔隙比計算、鋼筋彎曲測試直徑倍數）在114-115多場出現，較過去偏重定義背誦的比例略高</li>
     </ul>
   </div>
-  <div class="src-note">資料來源：同上。</div>
+
+  <div class="src-note">資料來源：yamol.tw逐場比對（考古題部分）；CNS 560/1176/12382/13719、AWS A5.1、USCS國際分類系統等（法規內容部分，2026-08-13深度查證）。</div>
 </div>
 
+<!-- ============ 單元九 ============ -->
 <div class="section-title"><span class="num">9</span>單元九｜工程結構</div>
 <div class="unit-block">
-  <div class="two-col">
-    <div class="freq-box high">
-      <div class="ft">高頻必考</div>
-      <ul>
-        <li>拆模時間規範（依梁／柱／版跨距）</li>
-        <li>施工縫、伸縮縫設置位置與處理</li>
-        <li>模板組立／架設順序</li>
-        <li>鋼筋保護層厚度、繫筋箍筋間距與功能</li>
-        <li>鋼構件吊裝堆置順序</li>
-        <li>混凝土澆置施工規範（含水中混凝土、巨積混凝土）</li>
-      </ul>
-    </div>
-    <div class="freq-box low">
-      <div class="ft">冷門偶考</div>
-      <ul>
-        <li>逆打施工特殊混凝土（僅105-3）</li>
-        <li>白色混凝土膠結材（僅114-3）</li>
-      </ul>
-    </div>
+
+  <div class="subhead">高頻必考</div>
+
+  <div class="topic-card">
+    <div class="tname">1. 拆模時間規範（依跨距）<span class="conf-badge mid">中</span></div>
+    <div class="texp">混凝土灌好後不能太早拆模板，不然還沒硬的混凝土會塌陷變形；主要承重輕的柱、牆可以先拆，橫跨空間、要撐重量的梁跟樓板要等更久才能拆。</div>
+    <div class="tnum">柱／牆／梁側模3天；一般梁底模（淨跨6m以下）14天或混凝土達85%設計強度；梁底模（淨跨超過6m）21天或達90%；單向樓板（短向淨跨6m以下）10天或達80%，超過6m則14天或達85%；雙向樓板及格子梁21天或達90%</div>
+    <div class="tcaveat">⚠️ 業界依「結構混凝土施工規範」精神整理之通用對照表，建築技術規則建築構造編條文本身只要求「拆模依施工規範定之」，未把天數表直接寫在條文裡，建議之後對照官方講義再核對一次</div>
   </div>
+
+  <div class="topic-card">
+    <div class="tname">2. 施工縫、伸縮縫設置位置與處理<span class="conf-badge mid">中</span></div>
+    <div class="texp">施工縫是因為工程進度沒辦法一次灌完所有混凝土，兩次澆置之間的接縫，弱點是新舊混凝土黏著力較差，通常設在剪力較小的地方（如梁跨中央1/3、樓板跨中央），要避開梁柱接頭；伸縮縫則是刻意留設，讓結構因太長、形狀不規則或熱脹冷縮而分段自由變形，整棟結構從上到下切開，永久保留、不能填死黏合。</div>
+    <div class="tsrc">依據：一般工程常識＋結構工程通則；伸縮縫間距無全國統一強制數字，各結構技師依規模設計</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">3. 模板組立／架設順序<span class="conf-badge mid">中</span></div>
+    <div class="texp">一般順序是先放樣定位、支撐先架好，再立柱模→組梁模→鋪版模，先下部後上部、先垂直後水平構件；拆除時反過來，先拆非承重的部分，最後才拆真正撐重量的梁底模、版底模跟支撐。</div>
+    <div class="tsrc">依據：一般工程施工實務常識，非特定法規條文</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">4. 鋼筋保護層厚度＋繫筋箍筋間距與功能<span class="conf-badge mid">中</span></div>
+    <div class="texp">保護層是鋼筋外面包的那層混凝土，功能是防止鋼筋生鏽、提供握裹力、火災時延緩鋼筋受熱軟化，越接觸潮濕土壤或風吹雨淋的地方要包得越厚。箍筋箍住柱、梁外圍，抵抗剪力、防止主筋受壓挫屈；繫筋則綁住柱內部主筋固定位置，加強混凝土受壓時的圍束效果。</div>
+    <div class="tnum">直接澆置於土壤或岩石上（如基礎底部）7.5公分；經常與土壤接觸或受風雨侵襲（地下室外牆、露天梁柱）5公分；室內梁柱（不受風雨、不與土壤接觸）4公分；室內樓板、牆同條件2公分</div>
+    <div class="tsrc">依據：混凝土結構設計規範精神，多方資料交叉一致，未能直接調出官方PDF逐字條號</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">5. 鋼構件吊裝堆置順序<span class="conf-badge mid">中</span></div>
+    <div class="texp">現場堆放要照施工順序排列、平整加墊木避免直接接地生鏽變形；吊裝依結構圖順序由下往上、由中央往外，先裝主要柱梁再裝次要構件，過程要防擺動掉落，吊點要選在不會讓構件變形的位置。</div>
+    <div class="tsrc">依據：一般工程施工／工地安全常識，部分安全要求另見營造安全衛生設施標準相關條文</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">6. 混凝土澆置施工規範（含水中混凝土、巨積混凝土）<span class="conf-badge mid">中</span></div>
+    <div class="texp">水中混凝土：在水裡（如基樁、沉箱）灌漿不能直接倒，混凝土會被水沖散分離，要用特密管插到底部緩慢連續灌注，管口全程埋在已灌混凝土裡，禁止讓混凝土自由落體穿過水層。巨積混凝土：因水泥水化會放出大量熱，內外溫差過大會讓表面產生溫度裂縫，所以要控制水化熱（低熱水泥、分層澆置、降低拌合水溫、埋冷卻水管）。</div>
+    <div class="tnum">巨積混凝土門檻——最小澆置尺寸達120公分以上，或膠結材用量超過每立方米390公斤；核心溫度不超過70°C、內外溫差20°C內為業界實務常用參考值</div>
+  </div>
+
+  <div class="subhead low">冷門偶考</div>
+
+  <div class="topic-card low">
+    <div class="tname">7. 逆打施工特殊混凝土<span class="conf-badge mid">中</span></div>
+    <div class="texp">一般「順打工法」是先把地下室整個挖到底再由下往上蓋回來；「逆打工法」則先在基地周圍打好連續壁擋土，從一樓樓板開始同步往下挖、往下蓋地下室，也可同時往上蓋地上樓層。常用於市區腹地小、緊鄰舊建築怕地盤下陷、或工期緊的大樓案，接頭處常需用低收縮、高流動性的特殊配比混凝土因應施工限制。</div>
+  </div>
+
+  <div class="topic-card low">
+    <div class="tname">8. 白色混凝土膠結材<span class="conf-badge mid">中</span></div>
+    <div class="texp">一般水泥因含鐵、鎂等雜質燒出來是灰色，白水泥則挑選低鐵含量原料燒製，色澤潔白，常用於清水模外觀、雕塑、磨石子地板等講究美觀的裝飾工程。</div>
+    <div class="tnum">白度分級（特級／一級／二級／三級），各級白度需達75%以上</div>
+    <div class="tcaveat">⚠️ 白度數字及強度分級主要來自對岸GB標準資料，台灣本地CNS對應條號本次未查到，建議之後查證</div>
+  </div>
+
   <div class="change-box">
     <span class="pill new">近2年變化</span>
     <ul class="change-list">
@@ -291,32 +641,74 @@ h1,h2,h3,h4{ font-weight:800; margin:0; }
       <li>未見整體難度或題數比重系統性變化的明確證據</li>
     </ul>
   </div>
-  <div class="src-note">資料來源：同上。</div>
+
+  <div class="src-note">資料來源：yamol.tw逐場比對（考古題部分）；結構混凝土施工規範、混凝土結構設計規範等業界工程規範精神（法規內容部分，2026-08-13深度查證，拆模天數與白度分級信心度中等，建議之後補查官方逐字條文）。</div>
 </div>
 
+<!-- ============ 單元十 ============ -->
 <div class="section-title"><span class="num">10</span>單元十｜機電及設備</div>
 <div class="unit-block">
-  <div class="two-col">
-    <div class="freq-box high">
-      <div class="ft">高頻必考</div>
-      <ul>
-        <li>升降機（速度分類、安全裝置、型號標示解讀）</li>
-        <li>避雷針保護角（富蘭克林式）與接地電阻規定</li>
-        <li>火警自動警報設備（受信總機、探測器蓄積時間）</li>
-        <li>空調系統分類（中央空調循環、風管設計）</li>
-        <li>給排水系統（存水彎、供水分區方式、持壓閥）</li>
-        <li>緊急電源設備連接規定</li>
-        <li>電氣單線圖銅排／配電盤規格</li>
-      </ul>
-    </div>
-    <div class="freq-box low">
-      <div class="ft">冷門偶考</div>
-      <ul>
-        <li>按摩浴缸對綠建築標章的影響（僅112-2）</li>
-        <li>草地澆灌系統評估指標（僅112-2）</li>
-      </ul>
-    </div>
+
+  <div class="subhead">高頻必考</div>
+
+  <div class="topic-card">
+    <div class="tname">1. 升降機（速度分類／安全裝置／型號標示）<span class="conf-badge mid">中</span></div>
+    <div class="texp">升降機速度越快，機房需要的淨空就要越高，因為曳引機、鋼索需要更大的空間與緩衝行程。安全裝置包含防超速的調速機、防墜落的安全鉗、底坑緩衝器、防止未關門就啟動的門聯鎖裝置。</div>
+    <div class="tnum">機房淨高度依設計速度分級——速度60m/min以下者機房淨高2.0m以上；超過60至150m/min以下者2.2m以上；超過150至210m/min以下者2.5m以上</div>
+    <div class="tcaveat">⚠️ 業界另有低速/中速/高速/超高速的通俗分法，但無統一全國法規級距，建議之後對照官方講義確認考試實際採用的分類方式</div>
+    <div class="tsrc">依據：建築技術規則建築設備編</div>
   </div>
+
+  <div class="topic-card">
+    <div class="tname">2. 避雷針保護角（富蘭克林式）＋接地電阻規定<span class="conf-badge high">高</span></div>
+    <div class="texp">富蘭克林式避雷針用尖端導體把雷電引到自己身上再安全導入地下，保護角是以針尖為頂點往地面畫出的圓錐體角度，範圍內的建築被視為受保護；危險物品倉庫因後果嚴重，規定更嚴格。</div>
+    <div class="tnum">一般建築物保護角不得超過60度，危險物品倉庫不得超過45度；升降機、電動起重機等移動式機器裝設滑接導線供電者，接地電阻應在10歐姆以下</div>
+    <div class="tsrc">依據：建築技術規則建築設備編 §21（保護角）；用戶用電設備裝置規則（接地電阻）</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">3. 火警自動警報設備（受信總機／探測器蓄積時間）<span class="conf-badge low">低</span></div>
+    <div class="texp">受信總機是整棟大樓火警系統的「大腦」，放在管理室或警衛室，接收各樓層探測器、手動報警機訊號，顯示哪一區異常，並驅動警鈴、緊急廣播動作。蓄積時間的設計是為了避免探測器因油煙、水蒸氣一時誤判就發報，讓訊號持續一段時間確認真有異常才正式警報，減少烏龍誤報。</div>
+    <div class="tcaveat">⚠️ 本次僅查到日本消防法制蓄積型受信機「蓄積時間5秒以上、60秒以下」的相近規定方向，台灣「各類場所消防安全設備設置標準」及「火警受信總機認可基準」的確切秒數本次未能直接調出核對，信心度低，務必之後查證台灣官方逐字條文，不要直接沿用查到的日本數字</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">4. 空調系統分類<span class="conf-badge mid">中</span></div>
+    <div class="texp">中央空調是整棟大樓用一套或幾套大型主機（冰水主機、冷卻水塔）製造冷／熱水或冷風，再統一送到各樓層房間，跟每戶各裝一台分離式冷氣不同。常見循環方式有全水系統（冰水送到各樓層風機盤管FCU）、全空氣系統（風管直接送冷風）、水氣併用系統。</div>
+    <div class="tsrc">依據：一般空調工程常識，非特定法規逐字規定</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">5. 給排水系統（存水彎／供水分區／持壓閥）<span class="conf-badge mid">中</span></div>
+    <div class="texp">存水彎是排水管上刻意做的U型彎，留住一段水形成「水封」，擋住排水管、化糞池的臭氣跟蟲子逆流回室內。供水分區是因為高樓層若從底部水箱直接一路加壓到頂樓，水管壓力太大易爆管，所以依樓層高度分段供水。持壓閥裝在送水管路上，維持上游端壓力不因下游用水量突增而下降、確保供水穩定。</div>
+    <div class="tsrc">依據：一般給排水工程常識，供水分區壓力門檻無全國統一強制數字，需視個案設計計算</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">6. 緊急電源設備連接規定<span class="conf-badge mid">中</span></div>
+    <div class="texp">萬一大樓停電，逃生相關設備仍要能運作一段時間，讓人有時間逃生、消防隊有時間救援，因此灑水設備、緊急照明燈、出口標示燈、火警警報設備、緊急廣播設備等都要接緊急電源，並維持一定供電時間。</div>
+    <div class="tnum">一般消防安全設備（緊急照明燈、出口標示燈、火警警報、緊急廣播、自動撒水）常見門檻為30分鐘以上；部分滅火困難場所或特殊設備則規定45～60分鐘以上</div>
+    <div class="tsrc">依據：各類場所消防安全設備設置標準及緊急電源容量計算基準精神</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">7. 電氣單線圖銅排／配電盤規格判讀<span class="conf-badge mid">中</span></div>
+    <div class="texp">單線圖是把大樓從電力公司送電進來、一路到各樓層配電盤、各用電設備的電路，簡化成一條線畫出的示意圖。圖上會標示配電盤容量（安培數）、銅排（busbar，負責大電流傳導分配的銅製排狀導體）的尺寸規格、保護開關（如無熔絲開關NFB）規格。</div>
+    <div class="tsrc">依據：一般電氣工程常識，具體銅排尺寸與電流容量是電氣技師依用戶用電設備裝置規則及CNS標準設計計算的結果</div>
+  </div>
+
+  <div class="subhead low">冷門偶考</div>
+
+  <div class="topic-card low">
+    <div class="tname">8. 按摩浴缸對綠建築標章的影響<span class="conf-badge mid">中</span></div>
+    <div class="texp">台灣綠建築EEWH九大指標中的「水資源指標」，按摩浴缸/SPA這類設備因單次用水量大會拉低節水表現，評估上建議盡量不裝，真要裝通常要搭配省水標章馬桶等其他省水設備補回節水分數。</div>
+  </div>
+
+  <div class="topic-card low">
+    <div class="tname">9. 草地澆灌系統評估指標<span class="conf-badge mid">中</span></div>
+    <div class="texp">在綠建築「基地保水指標」概念下，草皮綠地有助保水降溫，但若用大水量自動灑水反而浪費水，評估上建議採用「自動偵測土壤濕度」的感應式澆灌系統，濕度夠時就不灑水。</div>
+  </div>
+
   <div class="change-box">
     <span class="pill top">近2年變化・呼應全範圍最大重點</span>
     <ul class="change-list">
@@ -324,42 +716,92 @@ h1,h2,h3,h4{ font-weight:800; margin:0; }
       <li>115-1 新增「高層建築防災中心面積」考點，過去場次未見</li>
     </ul>
   </div>
-  <div class="src-note">資料來源：同上。</div>
+
+  <div class="conf-summary"><b>查證信心度：</b>避雷針保護角、接地電阻（升降機類）信心度高；升降機機房高度、緊急電源時間、給排水常識屬中等；<b>火警受信總機探測器蓄積時間信心度低（只查到日本規定，台灣確切秒數未查到，務必之後補查，不要沿用日本數字）</b>。</div>
+
+  <div class="src-note">資料來源：yamol.tw逐場比對（考古題部分）；建築技術規則建築設備編、用戶用電設備裝置規則、各類場所消防安全設備設置標準等（法規內容部分，2026-08-13深度查證）。</div>
 </div>
 
+<!-- ============ 單元十一 ============ -->
 <div class="section-title"><span class="num">11</span>單元十一｜契約規範</div>
 <div class="unit-block">
-  <div class="two-col">
-    <div class="freq-box high">
-      <div class="ft">高頻必考</div>
-      <ul>
-        <li>承攬契約性質（民法特徵判斷）</li>
-        <li>工程保險理賠金額計算（自負額、足額／不足額保險）</li>
-        <li>轉包與次承攬人法律責任</li>
-        <li>民事和解效力</li>
-        <li>押標金性質</li>
-        <li>政府採購爭議救濟途徑（申訴、仲裁、訴訟）</li>
-      </ul>
-    </div>
-    <div class="freq-box low">
-      <div class="ft">冷門偶考</div>
-      <ul>
-        <li>情事變更原則（僅112-2）</li>
-        <li>複保險／重複投保（僅110-1）</li>
-      </ul>
-    </div>
+
+  <div class="subhead">高頻必考</div>
+
+  <div class="topic-card">
+    <div class="tname">1. 承攬契約性質<span class="conf-badge high">高</span></div>
+    <div class="texp">承攬就是「一方把工作做完、另一方看到成果才付錢」的契約，重點在「工作有沒有完成」，不是在「花了多少時間」。工地主任、統包商跟業主之間簽的多半都是承攬契約，承攬人原則上有自主權，業主不能像管員工一樣指揮他怎麼做。</div>
+    <div class="tnum">判斷標準：僱傭看「聽不聽指揮、按時間算錢」；委任看「有沒有信任關係、可以自己判斷怎麼處理事務」；承攬看「工作完成才付錢、承攬人自主不受指揮」。考試常給情境問「這是哪種契約」，抓「報酬跟什麼綁在一起」最快</div>
+    <div class="tsrc">法條依據：民法 §490（承攬定義）</div>
   </div>
+
+  <div class="topic-card">
+    <div class="tname">2. 工程保險理賠金額計算<span class="conf-badge high">高</span></div>
+    <div class="texp">工程保險理賠常見兩個扣分點：自負額（小額損失自己先吸收一部分），跟保額沒買足（不足額保險）時保險公司只按比例賠。</div>
+    <div class="tnum">範例（自行設計，非官方考題）：重置價值1,000萬元，投保800萬元（保額不足），自負額10萬元，損失50萬元。比例分攤＝800/1,000＝80%；應賠＝50萬×80%＝40萬；扣自負額後實際獲賠＝40萬－10萬＝30萬元</div>
+    <div class="tsrc">法條依據：保險法 §77（一部保險比例分擔）</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">3. 轉包與次承攬人法律責任<span class="conf-badge high">高</span></div>
+    <div class="texp">得標廠商依法要自己做完主要工程，不能整包丟給別人做（轉包），但可以把部分工作依規定分給其他廠商做（分包）。一旦違法轉包被抓到，機關可以解約、沒收保證金，還可以求償。</div>
+    <div class="tnum">轉包廠商與得標廠商對機關負「連帶」履行及賠償責任；分包廠商就其分包部分與得標廠商連帶負瑕疵擔保責任</div>
+    <div class="tcaveat">⚠️「次承攬人」在台灣法規中沒有正式定義，是工程實務慣用說法，對應到法規上其實是「分包廠商」概念</div>
+    <div class="tsrc">法條依據：政府採購法 §65、§66、§67</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">4. 民事和解效力<span class="conf-badge high">高</span></div>
+    <div class="texp">和解就是雙方各退一步、講好怎麼解決爭議的契約，例如工程糾紛雙方談好賠償金額後簽和解書。和解一旦成立，雙方原本放棄的權利就真的消滅了，原則上不能因為事後覺得吃虧就反悔撤銷。</div>
+    <div class="tnum">和解不能用「錯誤」當理由撤銷，除非和解依據的文件事後被發現是偽造變造，或和解的事件其實已經有法院確定判決等特殊情形</div>
+    <div class="tsrc">法條依據：民法 §736（和解定義）、§737（和解效力）、§738（不得撤銷之限制）</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">5. 押標金性質<span class="conf-badge high">高</span></div>
+    <div class="texp">押標金是投標廠商為了證明「我是玩真的」而先繳的一筆錢，如果得標後卻不簽約、不履約，機關就直接沒收，不用另外舉證損失多少。多數實務見解認為押標金兼有擔保功能，同時具有「損害賠償總額預定性違約金」的性質。</div>
+    <div class="tnum">判斷標準：押標金＝擔保「投標到簽約」這段；履約保證金＝擔保「簽約後的履約」；兩者常被考題故意混在一起考</div>
+    <div class="tsrc">法條依據：政府採購法 §30</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tname">6. 政府採購爭議救濟途徑<span class="conf-badge high">高</span></div>
+    <div class="texp">招標／審標／決標的爭議，廠商要先對機關提異議，不服才能在期限內向採購申訴審議委員會提「申訴」。履約階段的爭議則可以選調解、仲裁或直接打官司。</div>
+    <div class="tnum">履約爭議若廠商申請調解，機關不能拒絕；工程及技術服務採購，若因機關不同意導致調解不成立，廠商提付仲裁，機關也不能拒絕——這是近年考題愛出的細節</div>
+    <div class="tsrc">法條依據：政府採購法 §74－§76（異議、申訴）、§85-1（調解、仲裁）</div>
+  </div>
+
+  <div class="subhead low">冷門偶考</div>
+
+  <div class="topic-card low">
+    <div class="tname">7. 情事變更原則<span class="conf-badge high">高</span></div>
+    <div class="texp">契約簽了以後，如果發生簽約當時完全想不到的重大變化（例如原物料暴漲、突發天災），照原本約定硬做下去會對一方顯失公平，受影響的一方可以向法院聲請調整給付內容，不能片面違約不做。</div>
+    <div class="tnum">三要件缺一不可：契約成立後才發生、非當時所能預料、依原約定履行顯失公平。工程契約常見的物價波動條款，其實就是把這個原則事先寫進契約</div>
+    <div class="tsrc">法條依據：民法 §227-2</div>
+  </div>
+
+  <div class="topic-card low">
+    <div class="tname">8. 複保險／重複投保<span class="conf-badge high">高</span></div>
+    <div class="texp">複保險是同一個保險利益、同一個保險事故，同時跟好幾家保險公司分別投保。故意隱瞞的話契約直接無效；善意的話，保額加起來超過保險標的價值時，各家保險公司只按自己承保金額的比例分攤。</div>
+    <div class="tsrc">法條依據：保險法 §35（複保險定義）、§36（通知義務）、§37（惡意複保險無效）、§38（善意複保險比例分擔）</div>
+  </div>
+
   <div class="change-box">
     <span class="pill new">近2年變化</span>
     <ul class="change-list">
-      <li>仲裁相關考點（仲裁人迴避事由、撤銷仲裁裁決之訴）在113、115年多場出現，過去較少見這類細緻法律程序題</li>
+      <li><b>仲裁人迴避事由</b>：仲裁人跟當事人有僱傭、代理關係，或有讓人懷疑不夠公正的情形，依法要主動告知雙方；當事人可請求迴避。仲裁法§16除了準用§15第2項的告知事由外，還多一項「不具備當事人約定之資格」也可以請求迴避，是考題容易漏掉的細節（仲裁法§15、§16，113、115年多場出現）</li>
+      <li><b>撤銷仲裁裁決之訴</b>：仲裁判斷原則上不能再上訴，但程序或判斷本身有重大瑕疵（仲裁協議不成立、仲裁庭沒讓當事人陳述意見等），敗訴一方可向法院提「撤銷仲裁判斷之訴」，要在收到判斷書起30天內提起（仲裁法§40共9款事由、§40-1，信心度中等，多來源交叉比對一致但官方頁面未逐字覆核）</li>
       <li>114-1 出現「否定式邏輯判斷題」（問「何者錯誤」），偏刁鑽，此手法似有增加</li>
     </ul>
     <p class="caveat">⚠️ 此單元每場通常只有2-3題，樣本數少，不宜過度解讀為「整體變難」，比較像是偶發的難度波動。</p>
   </div>
-  <div class="src-note">資料來源：同上。</div>
+
+  <div class="conf-summary"><b>查證信心度：</b>第1、2、4、5、6、7、8項已直接查證官方法規全文，信心度高；第9、10項（仲裁人迴避、撤銷仲裁裁決之訴）仲裁法§15/§16已官方核對，§40/§40-1為多方交叉比對一致但未逐字覆核官方頁面，信心度中等；第2項理賠計算範例為自行設計示範，非官方考古題原題。</div>
+
+  <div class="src-note">資料來源：yamol.tw逐場比對（考古題部分）；民法、政府採購法、保險法、仲裁法（法規內容部分，2026-08-13深度查證）。</div>
 </div>
 
+<!-- ============ 整體觀察 ============ -->
 <div class="section-title"><span class="num">◎</span>整體觀察</div>
 <div class="obs-grid">
   <div class="obs-item"><div class="n">1</div><div>沒有找到「整份考卷變難」或「單元比重大幅改變」的確鑿證據——50題在7單元間的分配比例，105年至115年大致穩定（單元一、單元十、單元三一直是題量最大宗，單元十三恆定約1題）。</div></div>
@@ -372,10 +814,11 @@ h1,h2,h3,h4{ font-weight:800; margin:0; }
 <div class="callout" style="margin-top:20px;">
   <h4>資料限制與可信度說明</h4>
   <ul>
-    <li>來源為 yamol.tw（阿摩線上測驗）題庫，105-1～115-2 共 31 場考試，成功讀取 29 場完整（各50題）＋ 1 場部分（107-2 僅31/50題），<b>110年第3次官方無此份考題資料</b>（gongdimaster.com 也標缺），覆蓋率約 97%（30/31）。</li>
-    <li>WebSearch 找不到第二類科專門的補習班／論壇趨勢分析文章，「114-115變化重點」全部是逐場比對後歸納的觀察，不是轉引二手文章，正確性建議搭配實際刷題交叉驗證。</li>
-    <li>官方歷屆試題 PDF（nlma.gov.tw、levtc.com 等）為圖形化編碼字型，一般文字擷取工具無法讀出中文內容，本筆記改以 yamol.tw 純文字題庫為主要依據。</li>
+    <li><b>考古題部分</b>：來源為yamol.tw（阿摩線上測驗）題庫，105-1～115-2共31場考試，成功讀取29場完整（各50題）＋1場部分（107-2僅31/50題），110年第3次官方無此份考題資料，覆蓋率約97%（30/31）。</li>
+    <li><b>深度內容部分（2026-08-13新增）</b>：優先查證「全國法規資料庫」law.moj.gov.tw官方條文，其次為CNS國家標準公開介紹資料；部分工程實務常識（無固定法規數字者）標註為「一般工程常識」，並非法規原文；查不到明確數字的項目一律誠實標註「查無明確數字」或降低信心度標記，不瞎猜湊數字。</li>
+    <li>各主題旁的<span class="conf-badge high">高</span><span class="conf-badge mid">中</span><span class="conf-badge low">低</span>徽章代表查證信心度，<b>信心度「低」的項目（例如火警受信總機探測器蓄積時間、綠建築雨水回收利用率精確百分比）務必之後找官方講義或原始條文再次確認，不要直接背下筆記上的數字去考試</b>。</li>
+    <li>WebSearch找不到第二類科專門的補習班／論壇趨勢分析文章，「114-115變化重點」全部是逐場比對後歸納的觀察，不是轉引二手文章，正確性建議搭配實際刷題交叉驗證。</li>
   </ul>
 </div>
 
-<div class="footer-note">營造業工地主任評定考試 第二類科 視覺化筆記｜2026-08-12 製作｜資料來源：yamol.tw 阿摩線上測驗</div>
+<div class="footer-note">營造業工地主任評定考試 第二類科 視覺化筆記｜2026-08-12 製作，2026-08-13 深度擴充｜資料來源：yamol.tw 阿摩線上測驗、全國法規資料庫 law.moj.gov.tw</div>
