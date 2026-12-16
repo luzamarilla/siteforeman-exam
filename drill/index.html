@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>工地主任題庫練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+<style>
+/* 版面：單欄題卡，平板手機優先，上方進度、中間題目、下方解析 */
+:root {
+  --bg: #f3f4f6; --surface: #ffffff; --ink: #1e293b; --muted: #64748b; --line: #dbe1e8;
+  --accent: #b5543c;      /* 陶紅：重點、答錯 */
+  --ochre: #b8862b;       /* 赭黃：過關進度 */
+  --ok: #2f7d55; --ok-bg: #e6f3ec; --bad-bg: #f8e9e4; --law-bg: #f1f4f8;
+  --f-display: "Noto Serif TC", "Songti TC", serif;
+  --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161f; --surface: #1a212c; --ink: #e5e9ef; --muted: #94a3b8; --line: #2c3644;
+  --accent: #e08a70; --ochre: #d9a845; --ok: #6cc69a; --ok-bg: #18322a; --bad-bg: #3a2420; --law-bg: #202a37; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161f; --surface: #1a212c; --ink: #e5e9ef; --muted: #94a3b8; --line: #2c3644;
+  --accent: #e08a70; --ochre: #d9a845; --ok: #6cc69a; --ok-bg: #18322a; --bad-bg: #3a2420; --law-bg: #202a37; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.7; padding-inline: 16px; padding-block: 16px 48px }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px }
+h1 { font-family: var(--f-display); font-size: 1.35rem; margin: 0; text-wrap: balance }
+.sub { color: var(--muted); font-size: .85rem }
+.stats { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { font-size: .82rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-variant-numeric: tabular-nums }
+.chip b { font-weight: 700 }
+.chip.pass b { color: var(--ochre) }
+.chip.wrong b { color: var(--accent) }
+.filters { display: flex; flex-wrap: wrap; gap: 6px }
+.filters button { font: inherit; font-size: .85rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink) }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden }
+.bar i { display: block; height: 100%; background: var(--ochre); width: 0; transition: width .3s }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted) }
+.meta .tag { color: var(--accent); font-weight: 500 }
+.meta .streak { margin-left: auto; font-variant-numeric: tabular-nums }
+.stem { font-family: var(--f-display); font-size: 1.12rem; line-height: 1.75; margin: 0 }
+.opts { display: flex; flex-direction: column; gap: 8px }
+.opt { font: inherit; text-align: left; display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 12px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; line-height: 1.6 }
+.opt:hover:not(:disabled) { border-color: var(--ink) }
+.opt:focus-visible, .btn:focus-visible, .filters button:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px }
+.opt .k { font-weight: 700; min-width: 1.4em }
+.opt:disabled { cursor: default }
+.opt.correct { border-color: var(--ok); background: var(--ok-bg) }
+.opt.picked-wrong { border-color: var(--accent); background: var(--bad-bg) }
+.opt .why { display: block; font-size: .86rem; color: var(--muted); margin-top: 2px }
+.verdict { font-weight: 700; font-size: 1.05rem }
+.verdict.ok { color: var(--ok) } .verdict.bad { color: var(--accent) }
+#nav { justify-content: space-between } #nav:empty { display: none } #nextBtn { margin-left: auto }
+.explain { margin: 0 }
+.warn { background: var(--bad-bg); border-radius: 6px; padding: 8px 12px; font-size: .9rem }
+details.laws { border-top: 1px dashed var(--line); padding-top: 10px }
+details.laws summary { cursor: pointer; font-weight: 500; font-size: .9rem; color: var(--muted) }
+.law { background: var(--law-bg); border-radius: 6px; padding: 10px 12px; margin-top: 8px; font-size: .88rem; white-space: pre-line }
+.law .ref { display: block; font-weight: 700; margin-bottom: 2px; white-space: normal }
+.src { font-size: .78rem; color: var(--muted) }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end }
+.btn { font: inherit; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--surface); cursor: pointer }
+.btn.ghost { background: transparent; color: var(--ink) }
+.empty { text-align: center; color: var(--muted); padding: 32px 12px }
+.empty h2 { font-family: var(--f-display); color: var(--ink); font-size: 1.2rem; margin: 0 0 6px }
+.result-list { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; text-align: left }
+.result-list div { display: flex; gap: 8px }
+.result-list .x { color: var(--accent); font-weight: 700 } .result-list .o { color: var(--ok); font-weight: 700 }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>工地主任第二類科練習</h1>
+      <div class="sub">測試版 20 題・連續答對 2 次過關・答錯的優先出・進度存在這個瀏覽器</div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <div class="filters" id="filters"></div>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+  <main id="main">
+    <div class="card empty"><h2>題庫載入中</h2><div>需要登入 claude.ai 才能讀題目和同步進度。</div></div>
+  </main>
+</div>
+
+<script>
+const PASS_STREAK = 2, ROUND_SIZE = 25, KEYS = ["A","B","C","D"];
+let db = null, uid = null, questions = [], progress = {}, subject = "全部";
+let round = [], idx = 0, answered = null, roundLog = [], picks = {};
+let progressVersionTimer = null, writing = Promise.resolve();
+const $ = s => document.querySelector(s);
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) n.append(c.nodeType ? c : document.createTextNode(c));
+  return n;
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const inSubject = q => subject === "全部" || q.subject === subject;
+const st = id => progress[id] || { s: 0, n: 0, w: 0, last: null };
+const passed = id => st(id).s >= PASS_STREAK;
+
+function renderStats() {
+  const pool = questions.filter(inSubject);
+  const p = pool.filter(q => passed(q.id)).length;
+  const w = pool.filter(q => st(q.id).last === "wrong").length;
+  const s = $("#stats"); s.replaceChildren(
+    el("span", { class: "chip" }, "題庫 ", el("b", {}, String(pool.length))),
+    el("span", { class: "chip pass" }, "已過關 ", el("b", {}, String(p))),
+    el("span", { class: "chip wrong" }, "上次答錯 ", el("b", {}, String(w))));
+  $("#barFill").style.width = pool.length ? (p / pool.length * 100) + "%" : "0";
+}
+function renderFilters() {
+  const subs = ["全部", ...new Set(questions.map(q => q.subject))];
+  $("#filters").replaceChildren(...(subs.length > 2 ? subs : []).map(s =>
+    el("button", { type: "button", "aria-pressed": String(s === subject), onclick: () => { subject = s; renderFilters(); startRound(); } }, s)));
+}
+
+function buildRound(reviewAll) {
+  const pool = questions.filter(inSubject);
+  if (reviewAll) return shuffle(pool.slice()).slice(0, ROUND_SIZE);
+  const todo = pool.filter(q => !passed(q.id));
+  const g0 = shuffle(todo.filter(q => st(q.id).last === "wrong"));
+  const g1 = shuffle(todo.filter(q => st(q.id).n === 0));
+  const g2 = shuffle(todo.filter(q => st(q.id).n > 0 && st(q.id).last !== "wrong"));
+  return [...g0, ...g1, ...g2].slice(0, ROUND_SIZE);
+}
+function startRound(reviewAll = false) {
+  round = buildRound(reviewAll); idx = 0; answered = null; roundLog = []; picks = {};
+  renderStats();
+  if (!round.length) return renderAllPassed();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = round[idx], p = st(q.id);
+  const opts = q.options.map((t, i) => {
+    const k = KEYS[i];
+    return el("button", { type: "button", class: "opt", "data-k": k, onclick: () => answer(k) },
+      el("span", { class: "k" }, "(" + k + ")"), el("span", {}, t));
+  });
+  const card = el("article", { class: "card" },
+    el("div", { class: "meta" },
+      el("span", {}, `第 ${idx + 1} / ${round.length} 題`),
+      el("span", { class: "tag" }, `${q.subject}・${q.exam}第 ${q.no} 題`),
+      el("span", { class: "streak" }, p.n ? `連對 ${p.s}/${PASS_STREAK}・錯 ${p.w} 次` : "新題")),
+    el("p", { class: "stem" }, q.stem),
+    el("div", { class: "opts", id: "opts" }, opts),
+    el("div", { id: "feedback" }),
+    el("div", { class: "actions", id: "nav" }));
+  $("#main").replaceChildren(card);
+  window.scrollTo({ top: 0 });
+  answered = null;
+  renderNav();
+  // 回到已作答的題目：只顯示當時的結果，不重複計分
+  if (picks[q.id]) answer(picks[q.id], true);
+}
+
+function renderNav() {
+  const canPrev = idx > 0 && picks[round[idx - 1].id];
+  $("#nav").replaceChildren(...[
+    canPrev ? el("button", { type: "button", class: "btn ghost", id: "prevBtn", onclick: prev }, "上一題") : null,
+    answered ? el("button", { type: "button", class: "btn", id: "nextBtn", onclick: next }, idx + 1 < round.length ? "下一題" : "看本輪結果") : null
+  ].filter(Boolean));
+}
+
+function answer(k, restoring = false) {
+  if (answered) return;
+  const q = round[idx]; answered = k;
+  const ok = k === q.answer;
+  document.querySelectorAll("#opts .opt").forEach(b => {
+    b.disabled = true;
+    const bk = b.dataset.k;
+    if (bk === q.answer) b.classList.add("correct");
+    else if (bk === k) b.classList.add("picked-wrong");
+    if (q.notes && q.notes[bk] && bk !== q.answer) b.lastChild.append(el("span", { class: "why" }, q.notes[bk]));
+  });
+  const p = { ...st(q.id) };
+  if (!restoring) {
+    p.n += 1; p.s = ok ? p.s + 1 : 0; if (!ok) p.w += 1; p.last = ok ? "right" : "wrong"; p.t = Date.now();
+    progress[q.id] = p; roundLog.push({ q, ok }); picks[q.id] = k;
+    saveProgress();
+  }
+  renderStats();
+
+  const fb = $("#feedback");
+  const laws = (q.laws || []).map(l => el("div", { class: "law" }, el("span", { class: "ref" }, l.ref), l.text,
+    l.src ? el("span", { class: "src" }, "\n來源：" + l.src) : null));
+  fb.replaceChildren(el("div", { class: "card", style: "padding:0;border:0;gap:10px" },
+    el("div", { class: "verdict " + (ok ? "ok" : "bad") },
+      ok ? (p.s >= PASS_STREAK ? "答對，這題過關了" : "答對") : `答錯，正解是 (${q.answer})`),
+    el("p", { class: "explain" }, q.explain),
+    q.warn ? el("div", { class: "warn" }, "⚠️ " + q.warn) : null,
+    laws.length ? el("details", { class: "laws", open: "" }, el("summary", {}, "出處與提醒"), laws) : null,
+    el("div", { class: "src" }, "答案依內政部國土管理署公告")));
+  renderNav();
+  $("#nextBtn").focus({ preventScroll: true });
+}
+function prev() { if (idx > 0) { idx -= 1; renderQuestion(); } }
+function next() { answered = null; idx += 1; if (idx < round.length) renderQuestion(); else renderSummary(); }
+
+function renderSummary() {
+  const right = roundLog.filter(r => r.ok).length;
+  $("#main").replaceChildren(el("div", { class: "card empty" },
+    el("h2", {}, `本輪答對 ${right} / ${roundLog.length}`),
+    el("div", { class: "result-list" }, roundLog.map(r =>
+      el("div", {}, el("span", { class: r.ok ? "o" : "x" }, r.ok ? "○" : "✕"),
+        el("span", {}, `${r.q.exam} 第 ${r.q.no} 題　${r.q.topic}`)))),
+    el("div", { class: "actions", style: "justify-content:center;margin-top:12px" },
+      el("button", { type: "button", class: "btn", onclick: () => startRound() }, "再來一輪"))));
+}
+function renderAllPassed() {
+  const has = questions.some(inSubject);
+  $("#main").replaceChildren(el("div", { class: "card empty" },
+    el("h2", {}, has ? "這個範圍全部過關" : "目前沒有題目"),
+    el("div", {}, has ? "新題目加進來後會自動出現。想複習可以全部再抽一輪，答錯會重新列入待練。" : "題目加入題庫後就會出現在這裡。"),
+    has ? el("div", { class: "actions", style: "justify-content:center;margin-top:12px" },
+      el("button", { type: "button", class: "btn ghost", onclick: () => startRound(true) }, "全部複習一輪")) : null));
+}
+
+const LS_KEY = "gz2-drill-progress-v1";
+function saveProgress() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(progress)); } catch (e) { console.warn("save failed", e); }
+}
+
+function showMsg(title, body) {
+  $("#main").replaceChildren(el("div", { class: "card empty" }, el("h2", {}, title), el("div", {}, body)));
+}
+
+const EMBEDDED = [{"id":"gz2-115-2A-04","subject":"單元1 法規","exam":"115年第2次A卷","year":115,"no":4,"topic":"得標廠商履約義務","stem":"得標廠商對於工程、勞務契約有什麼義務？","options":["可以轉包給其他廠商","自行履行，不得轉包","可以自行選擇是否履行","可以將契約交由第三方處理"],"answer":"B","explain":"得標廠商要自己做，不能整包轉給別人（政府採購法第 65 條）。轉包是禁止的，分包則要依規定辦理。","notes":{"A":"轉包是禁止的。","C":"簽了契約就有履約義務，不能選擇。","D":"交給第三方等同轉包。"},"laws":[],"warn":"條號是我依記憶標註，還沒逐條對全國法規資料庫，答案以官方公告為準。"},{"id":"gz2-115-2A-05","subject":"單元1 法規","exam":"115年第2次A卷","year":115,"no":5,"topic":"沉砂池設計容量","stem":"依營建工地水污染防治措施有關沉砂池總設計容量，應為工地或作業場所範圍總面積乘以下列何者？","options":["0.04 公尺以上","0.03 公尺以上","0.025 公尺以上","0.02 公尺以上"],"answer":"C","explain":"官方公告答案是 C，0.025 公尺以上。這是要硬背的數字：沉砂池容量 ＝ 工地總面積 × 0.025 公尺以上。","notes":{},"laws":[],"warn":"這題的數字我沒有找到原文逐字核對，請以官方公告答案為準。"},{"id":"gz2-115-2A-07","subject":"單元1 法規","exam":"115年第2次A卷","year":115,"no":7,"topic":"廢棄物清理法執行機關","stem":"下列何者不是廢棄物清理法之法定執行機關？","options":["直轄市政府環境保護局","市公所","鄉公所","里辦公室"],"answer":"D","explain":"里辦公室是基層的行政協助單位，不是法定執行機關。廢棄物清理法的執行機關是環保局，以及鄉（鎮、市）公所，所以題目要選「不是」的就是里辦公室。","notes":{"A":"是執行機關。","B":"市公所是執行機關。","C":"鄉公所是執行機關。"},"laws":[],"warn":"條號沒有標，因為我還沒逐條核對原文。"},{"id":"gz2-115-2A-32","subject":"單元1 法規","exam":"115年第2次A卷","year":115,"no":32,"topic":"乙等綜合營造業資本額","stem":"丙等綜合營造業欲升等為乙等綜合營造業，請問：乙等綜合營造業，依規定其資本額應為？","options":["一千二百萬元","二千四百萬元","三千六百萬元","五千萬元"],"answer":"A","explain":"官方公告答案是 A，一千二百萬元。這是要直接背的數字。","notes":{},"laws":[],"warn":"資本額數字我只確認官方公告答案，營造業相關規定的原文還沒核對，修法後數字可能變動，請以官方公告答案為準。"},{"id":"gz2-115-2A-33","subject":"單元1 法規","exam":"115年第2次A卷","year":115,"no":33,"topic":"資本額現金證明文件","stem":"丙等綜合營造業欲升等為乙等綜合營造業，請問：若其資本額中的現金，應提供何種證明文件？","options":["最近六月金融機構存款證明文件","最近一個月金融機構存款證明文件","最近三個月金融機構存款證明文件","最近一個月存摺影本證明文件"],"answer":"B","explain":"官方公告答案是 B，現金要提出「最近一個月」的金融機構存款證明文件。","notes":{"A":"期間不對。","C":"期間不對。"},"laws":[],"warn":"選項 D 為什麼不對，我沒有查到規定原文，請不要自行推論，以官方公告答案為準。"},{"id":"gz2-115-2A-35","subject":"單元1 法規","exam":"115年第2次A卷","year":115,"no":35,"topic":"借用他人名義投標","stem":"某政府機關正在進行一項大型建設工程的招標，過程中發現投標廠商提交的文件存在問題。在開標後發現廠商借用他人名義投標，機關應採取的行動是什麼？","options":["允許廠商修改文件","繼續評審，根據情況決定","將廠商列入黑名單，但繼續評審","不決標予該廠商"],"answer":"D","explain":"借用他人名義投標是嚴重的違法行為，機關不能決標給這家廠商。不是給它修改機會，也不是繼續評審。","notes":{"A":"不能讓違法廠商補正。","B":"有違法事實就不該繼續評審。","C":"既然違法，就不應該繼續評審。"},"laws":[]},{"id":"gz2-115-2A-36","subject":"單元1 法規","exam":"115年第2次A卷","year":115,"no":36,"topic":"決標後發現違法","stem":"某政府機關正在進行一項大型建設工程的招標，過程中發現投標廠商提交的文件存在問題。機關在決標或簽約後發現得標廠商有影響採購公正之違法行為，應如何處理？","options":["撤銷決標或終止契約，並得追償損失","允許廠商繼續履約，但需支付罰金","通知廠商限期改正","繼續執行合約，無需任何行動"],"answer":"A","explain":"違法行為影響採購公正，機關要撤銷決標或終止契約，並且可以向廠商追償損失。其他選項都是輕輕放過。","notes":{"B":"違法不能用罰金換繼續履約。","C":"限期改正是用在一般履約瑕疵，不是違法。","D":"機關發現違法卻不處理，不合理。"},"laws":[]},{"id":"gz2-115-2A-37","subject":"單元1 法規","exam":"115年第2次A卷","year":115,"no":37,"topic":"老人住宅臥室面積","stem":"有一老人住宅規劃案，請問：老人住宅之臥室，除居住人數不得超過二人外，其樓地板面積應為多少平方公尺以上？","options":["15 平方公尺","12 平方公尺","10 平方公尺","9 平方公尺"],"answer":"D","explain":"官方公告答案是 D，9 平方公尺以上。這題是純數字題，沒有推理空間，要直接記。","notes":{},"laws":[],"warn":"我沒有找到對應的法規原文逐字核對，請以官方公告答案為準。"},{"id":"gz2-115-2A-12","subject":"單元2 圖說","exam":"115年第2次A卷","year":115,"no":12,"topic":"圖面尺度單位","stem":"圖樣中之尺度單位除特別規定者外，均以公制長度為準，機電及鋼鐵構造之圖說通常以下列何者為單位？","options":["公尺","公分","公厘","英寸"],"answer":"C","explain":"機電、鋼構的圖尺寸小而精細，所以用公厘（mm）。建築圖常用公分，總平面圖常用公尺。","notes":{"A":"公尺通常用在大範圍的總平面圖。","B":"公分比較常見於建築圖。","D":"英寸是英制，不是公制。"},"laws":[]},{"id":"gz2-115-2A-14","subject":"單元3 材料","exam":"115年第2次A卷","year":115,"no":14,"topic":"防水材料檢驗項目","stem":"下列何項檢驗不包含在防水材料的檢驗中？","options":["材料規格檢驗","作業環境檢驗","施工方法檢驗","施工人員檢驗"],"answer":"D","explain":"防水材料檢驗看的是「材料」、「作業環境」和「施工方法」，不會去檢驗「人」。施工人員的資格另外管理。","notes":{"A":"材料規格檢驗是基本項目。","B":"作業環境（溫度、濕度等）影響防水施工品質。","C":"施工方法也是檢驗項目。"},"laws":[],"warn":"解析是我依選項邏輯整理，沒有找到逐字出處。"},{"id":"gz2-115-2A-40","subject":"單元3 材料","exam":"115年第2次A卷","year":115,"no":40,"topic":"馬歇爾配合設計最後步驟","stem":"瀝青混凝土之設計方法大多使用馬歇爾配合設計法，乃因此方法比較簡易，其室內之配合設計可直接作為工地檢驗之依據。其標準方法均列於 CNS、AASHTO、ASTM 規範中。請回答下面問題：此方法最後一個步驟為？","options":["瀝青混凝土最大理論密度測定","瀝青混凝土穩定值測定","瀝青混凝土流度值測定","最佳瀝青含量決定"],"answer":"D","explain":"前面的密度、穩定值、流度值都是試驗，目的是最後一步：決定最佳瀝青含量。","notes":{"A":"是前面的試驗。","B":"是前面的試驗。","C":"是前面的試驗。"},"laws":[]},{"id":"gz2-115-2A-41","subject":"單元3 材料","exam":"115年第2次A卷","year":115,"no":41,"topic":"馬歇爾試體厚度修正","stem":"瀝青混凝土之設計方法大多使用馬歇爾配合設計法。進行瀝青混凝土馬歇爾穩定值測定時，壓實試體若不為多少時，則其穩定值應乘上修正係數加以修正？","options":["3.5 吋","3.0 吋","2.5 吋","2.0 吋"],"answer":"C","explain":"標準馬歇爾試體高度是 2.5 吋（約 63.5 mm），厚度不是 2.5 吋時，穩定值要乘修正係數。","notes":{},"laws":[],"warn":"標準尺寸是我依官方答案推得，沒有逐字核對規範。"},{"id":"gz2-115-2A-19","subject":"單元9 結構","exam":"115年第2次A卷","year":115,"no":19,"topic":"梁模板拆模時間","stem":"依內政部國土管理署結構混凝土施工規範規定，活載重不大於靜載重之淨跨距大於 6 m 的梁模板，其最少拆模時間為何？","options":["12 小時","7 天","14 天","21 天"],"answer":"D","explain":"官方公告答案是 D，21 天。拆模時間跟跨距有關，跨距越大，要等的越久。","notes":{},"laws":[],"warn":"表中的其他天數我沒有逐格核對，這題只確認官方答案是 21 天。"},{"id":"gz2-115-2A-43","subject":"單元9 結構","exam":"115年第2次A卷","year":115,"no":43,"topic":"混凝土蜂窩缺陷","stem":"有 1 棟 28 樓 RC 建築，已興建到第 10 層正在組立模板，同時第 9 層樓也在拆模，模板拆除後發現混凝土表面有一些缺陷瑕疵。請問：拆模後之混凝土表面缺水泥漿，形成數量或多或少的孔洞，形狀不規則，露出石子深度大於 5 mm，深度不及主筋，這是指何種缺陷？","options":["麻面","石窩","蜂窩","露筋"],"answer":"C","explain":"缺水泥漿、形狀不規則的孔洞、石子露出但沒傷到鋼筋，這就是蜂窩。若深到看見鋼筋才叫露筋；表面只有小凹洞是麻面。","notes":{"A":"麻面比較淺，只有表面小凹洞。","D":"露筋是鋼筋露出來，題目說深度不及主筋。"},"laws":[]},{"id":"gz2-115-2A-24","subject":"單元10 機電","exam":"115年第2次A卷","year":115,"no":24,"topic":"超高層給水分區","stem":"超高層建築其給水配管系統設計方法必須區域化 (zoning)，下列何者不會有壓力偏高的問題？","options":["層別式","中繼式","調壓水泵式","直接加壓式"],"answer":"B","explain":"官方公告答案是 B 中繼式。中繼式是每隔一段高度用中繼水箱分段供水，低樓層不會被高水位壓到。","notes":{},"laws":[],"warn":"解析是我依題意整理，沒有找到逐字出處，答案以官方公告為準。"},{"id":"gz2-115-2A-25","subject":"單元10 機電","exam":"115年第2次A卷","year":115,"no":25,"topic":"避雷針保護角","stem":"避雷針針尖與地面所形成之圓錐體，即為避雷針之保護範圍，危險物品倉庫之保護角不得超過幾度？","options":["25 度","30 度","45 度","60 度"],"answer":"C","explain":"危險物品倉庫要求嚴，保護角不得超過 45 度；一般建築物是 60 度。保護角越小，保護越嚴。","notes":{"D":"60 度是一般建築物的保護角。"},"laws":[],"warn":"一般建築 60 度是我的印象，沒有逐字核對。這題答案以官方公告為準。"},{"id":"gz2-115-2A-28","subject":"單元10 機電","exam":"115年第2次A卷","year":115,"no":28,"topic":"緊急廣播分區","stem":"裝設緊急廣播設備之建築，室內安全梯或特別安全梯應垂直距離每幾公尺單獨設定一廣播分區？","options":["15","30","45","50"],"answer":"C","explain":"官方公告答案是 C，45 公尺。安全梯是垂直逃生通道，每 45 公尺垂直距離就要自成一個廣播分區。","notes":{},"laws":[],"warn":"我沒有找到對應的法規原文逐字核對，請以官方公告答案為準。"},{"id":"gz2-115-2A-29","subject":"單元11 契約","exam":"115年第2次A卷","year":115,"no":29,"topic":"轉包與分包","stem":"營造公司承攬社會住宅，將鋼筋工程之施工轉交給某專業小包承攬，下列敘述何者較正確？","options":["屬轉包行為","屬分包行為","屬違反工程契約","依債權契約性質，專業小包與定作人間有權利義務關係"],"answer":"B","explain":"只把「鋼筋工程」這一個專業項目交給專業廠商做，是分包。把整個工程原封不動交給別人才是轉包。分包的小包是跟承攬的營造公司訂契約，跟定作人沒有直接契約關係，所以 D 不對。","notes":{"A":"轉包是整個工程轉給別人，不是只轉其中一項。","C":"分包依規定辦理就不違約。","D":"小包的契約相對人是營造公司，不是定作人。"},"laws":[]},{"id":"gz2-115-2A-30","subject":"單元11 契約","exam":"115年第2次A卷","year":115,"no":30,"topic":"決標爭議訴訟管轄","stem":"政府採購法規範之工程，廠商與機關間關於決標有爭議時，其訴訟事件應由何機關審判？","options":["大法官會議","公務人員懲戒委員會","高等法院","行政法院"],"answer":"D","explain":"官方公告答案是 D 行政法院。決標前的爭議（例如決標的處分）屬於公法性質，所以走行政訴訟。","notes":{"A":"大法官會議是解釋憲法，不審判一般訴訟。","B":"公務人員懲戒委員會是處理公務員的懲戒。"},"laws":[],"warn":"決標前後的訴訟管轄有爭議，我沒有深查，這題以官方公告答案為準。"},{"id":"gz2-115-2A-31","subject":"單元13 治安","exam":"115年第2次A卷","year":115,"no":31,"topic":"緊急應變作為","stem":"可以使事故或災害之損害減至最低，屬緊急應變之何項作為？","options":["通報","急救","搶救","逃生"],"answer":"C","explain":"搶救的目的是把財產和環境的損害降到最低。通報是把訊息傳出去，急救是處理傷者，逃生是人員離開現場。","notes":{"A":"通報是傳遞訊息。","B":"急救是針對傷者。","D":"逃生是讓人員離開危險。"},"laws":[],"warn":"各項作為的定義是我整理的，沒有找到逐字出處。"}];
+(function init() {
+  try { const raw = localStorage.getItem(LS_KEY); if (raw) progress = JSON.parse(raw) || {}; } catch (e) { progress = {}; }
+  questions = EMBEDDED.filter(q => q && q.id && q.options)
+    .sort((a, b) => (a.subject + a.id).localeCompare(b.subject + b.id, "zh-Hant", { numeric: true }));
+  renderFilters(); renderStats(); startRound();
+})();
+</script>
+
+</body>
+</html>
