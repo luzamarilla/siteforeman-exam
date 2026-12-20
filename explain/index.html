@@ -34,13 +34,13 @@ function stats(){const P=pool();let n=0,pass=0,wrong=0;P.forEach(i=>{const r=rec
 function setF(k,v){if(k=='unit')unit=v;if(k=='year')year=v;if(k=='ses')ses=v;if(k=='onlyX')onlyX=v;S.unit=unit;S.year=year;S.ses=ses;S.onlyX=onlyX;save();home()}
 function row(lbl,k,cur,vals,txt){return '<div class="frow"><span class="lbl">'+lbl+'</span><button class="chip'+(cur===''?' on':'')+'" onclick="setF(\''+k+'\',\'\')">全部</button>'+vals.map(v=>'<button class="chip'+(cur===v?' on':'')+'" onclick="setF(\''+k+'\',\''+v+'\')">'+txt(v)+'</button>').join('')+'</div>'}
 let moreOpen=false;
-function home(){const st=stats();const sel=[year?year+' 年':'',ses?'第 '+ses+' 次':'',onlyX?'只有解析':''].filter(Boolean).join('・');const nx=Q.filter(q=>q.x>=0).length;
+function home(){const st=stats();const rr=runOk();const sel=[year?year+' 年':'',ses?'第 '+ses+' 次':'',onlyX?'只有解析':''].filter(Boolean).join('・');const nx=Q.filter(q=>q.x>=0).length;
 c.innerHTML='<div class="stem">工地主任第二類科 題庫練習</div><div class="stat">目前範圍共 '+st.total+' 題（題庫 '+Q.length+' 題，其中 '+nx+' 題有解析）<br><b class="g">已過關 '+st.pass+'</b>・<b class="r">上次答錯 '+st.wrong+'</b>・還沒做過 '+st.fresh+'<br>連續答對 '+PASS+' 次算過關，每輪最多 '+MAXWRONG+' 題複習答錯的，其餘盡量出沒做過的新題</div>'
 +row('單元','unit',unit,UNITS,v=>v)
 +'<button class="more" onclick="moreOpen=!moreOpen;home()">'+(moreOpen?'▾':'▸')+' 更多篩選（年度、場次、解析）'+(sel?'<span class="sel">'+sel+'</span>':'')+'</button>'
 +(moreOpen?row('年度','year',year,YEARS,v=>v+' 年')+row('場次','ses',ses,SES,v=>'第 '+v+' 次')
 +'<div class="frow"><span class="lbl">解析</span><button class="chip'+(onlyX?'':' on')+'" onclick="setF(\'onlyX\',false)">全部題目</button><button class="chip'+(onlyX?' on':'')+'" onclick="setF(\'onlyX\',true)">只要有解析的</button></div>':'')
-+'<div style="margin-top:14px">'+(st.total-st.pass?'<button class="next" onclick="start(\'smart\')">開始練習（每輪最多 '+ROUND+' 題）</button> ':(st.total?'<div class="stat">這個範圍全部過關了！</div><button class="next" onclick="start(\'review\')">全部複習一輪</button> ':'<div class="stat">這個範圍沒有題目，換個篩選看看。</div>'))
++'<div style="margin-top:14px">'+(rr?'<button class="next" onclick="resume()">接著做上一輪（第 '+(rr.p+1)+' / '+rr.idx.length+' 題）</button> ':'')+(st.total-st.pass?'<button class="next'+(rr?' alt':'')+'" onclick="start(\'smart\')">開始練習（每輪最多 '+ROUND+' 題）</button> ':(st.total?'<div class="stat">這個範圍全部過關了！</div><button class="next" onclick="start(\'review\')">全部複習一輪</button> ':'<div class="stat">這個範圍沒有題目，換個篩選看看。</div>'))
 +(st.total?'<button class="next alt" onclick="start(\'all\')">照題號順序全做</button>':'')
 +'<button class="next alt"'+(st.wrong?' onclick="start(\'wrong\')"':' disabled')+'>只做答錯的（'+st.wrong+'）</button>'
 +'</div><br><button class="next alt" onclick="expBox()">匯出紀錄</button><button class="next alt" onclick="impBox()">匯入紀錄</button><button class="next alt" onclick="reset()">清除紀錄</button><div class="stat">紀錄只存在這支手機的這個瀏覽器，換手機或清除瀏覽資料就會不見。單元是依題目內容自動分的，少數題可能分錯。</div>'}
@@ -64,21 +64,23 @@ else{const todo=P.filter(i=>!passed(Q[i]));
 const wr=shuf(todo.filter(i=>rec(Q[i]).wrong)),fr=shuf(todo.filter(i=>!rec(Q[i]).n)),md=shuf(todo.filter(i=>rec(Q[i]).n&&!rec(Q[i]).wrong));
 order=shuf(wr.slice(0,MAXWRONG).concat(fr,md).slice(0,ROUND));if(!fr.length&&!md.length)order=wr.slice(0,ROUND)}
 if(!order.length){home();return}
-p=0;right=0;show()}
+p=0;right=0;S.run={ids:order.map(i=>Q[i].i),p:0,right:0};save();show()}
 function zoomImg(im){const d=document.createElement("div");d.id="zm";d.innerHTML="<div class=zh>點圖可放大／縮小</div><button class='next alt zx'>關閉</button><img>";d.querySelector("img").src=im.src;d.querySelector("img").onclick=function(){d.classList.toggle("big")};d.querySelector("button").onclick=function(){document.body.removeChild(d)};document.body.appendChild(d)}
 function reset(){if(confirm('確定要清除所有作答紀錄嗎？')){S={r:{},unit:unit,year:year,ses:ses,onlyX:onlyX};save();home()}}
 function show(){done=false;const i=order[p],q=Q[i],r=rec(q);
 const pv=r.n?'<span class="prev '+(r.wrong?'r':'g')+'">'+(r.wrong?'上次答錯':'上次答對・連對 '+r.s+'/'+PASS)+'</span>':'<span class="prev">新題</span>';
-c.innerHTML='<div class="tag"><span class="unit">'+q.u+'</span>'+q.e+' 第 '+q.n+' 題（本輪 '+(p+1)+' / '+order.length+'）'+pv+'</div>'+(q.g?'<div class="grp">'+q.g+'</div>':'')+(q.m?'<img class="fig" onclick="zoomImg(this)" src="'+IMG[q.m]+'" alt="題目附圖">':'')+'<div class="stem">'+q.s+'</div>'+q.o.map((x,k)=>'<button class="opt" onclick="pick('+k+')">'+'ABCD'[k]+'. '+x+'</button>').join('')+'<div id="x"></div>'}
+c.innerHTML='<div style="margin-bottom:8px"><button class="chip" onclick="home()">← 回首頁（進度會保留）</button></div><div class="tag"><span class="unit">'+q.u+'</span>'+q.e+' 第 '+q.n+' 題（本輪 '+(p+1)+' / '+order.length+'）'+pv+'</div>'+(q.g?'<div class="grp">'+q.g+'</div>':'')+(q.m?'<img class="fig" onclick="zoomImg(this)" src="'+IMG[q.m]+'" alt="題目附圖">':'')+'<div class="stem">'+q.s+'</div>'+q.o.map((x,k)=>'<button class="opt" onclick="pick('+k+')">'+'ABCD'[k]+'. '+x+'</button>').join('')+'<div id="x"></div>'}
 function pick(k){if(done)return;done=true;const i=order[p],q=Q[i];const ok=q.f||q.a.includes(k);if(ok)right++;
 const r=rec(q);const ns=ok?r.s+1:0;
-S.r[q.i]={ok:ok,s:ns,n:r.n+1,w:r.w+(ok?0:1),t:Date.now()};save();
+S.r[q.i]={ok:ok,s:ns,n:r.n+1,w:r.w+(ok?0:1),t:Date.now()};if(p>=order.length-1)delete S.run;else if(S.run){S.run.p=p+1;S.run.right=right}save();
 document.querySelectorAll('.opt').forEach((b,j)=>{if(q.f?j==k:q.a.includes(j))b.classList.add('ok');else if(j==k)b.classList.add('no')});
 const ex=q.x>=0?X[q.x]:null;
 document.getElementById('x').innerHTML='<div class="exp">'+(ok?(ns>=PASS?'答對了，這題過關了':'答對了（連對 '+ns+'/'+PASS+'）'):'答錯了，正確是 '+q.a.map(j=>'ABCD'[j]).join('、')+'（會再出現）')
 +(q.f?'<div class="note">本題官方公告送分，選任何答案都算對</div>':q.a.length>1?'<div class="note">本題官方公告 '+q.a.map(j=>'ABCD'[j]).join('、')+' 皆給分</div>':'')
 +(ex?'<br><br><b>重點</b>：'+ex.pt+(ex.tip?'<br><b>記法</b>：'+ex.tip:'')+(ex.src?'<div class="src"><b>出處</b>：'+ex.src+'</div>':'')+(ex.note?'<div class="note">備註：'+ex.note+'</div>':''):'<div class="none">這題的解析還在製作中，請以官方公告答案為準。</div>')
 +'</div><button class="next" onclick="nx()">'+(p<order.length-1?'下一題':'看成績')+'</button> <button class="next alt" onclick="home()">回首頁</button>'}
+function runOk(){const R=S.run;if(!R||!Array.isArray(R.ids)||typeof R.p!='number')return null;const mp={};Q.forEach((q,i)=>{mp[q.i]=i});const idx=[];let np=0;R.ids.forEach((id,k)=>{if(mp[id]!==undefined){idx.push(mp[id]);if(k<R.p)np++}});if(np>=idx.length)return null;return{idx:idx,p:np,right:R.right||0}}
+function resume(){const R=runOk();if(!R){home();return}order=R.idx;p=R.p;right=R.right;S.run={ids:order.map(i=>Q[i].i),p:p,right:right};save();show()}
 function nx(){if(p==order.length-1){c.innerHTML='<div class="stem">這一輪做完了，答對 '+right+' / '+order.length+' 題</div><button class="next" onclick="home()">回首頁</button>';return}p++;show()}
 home();
 </script></body></html>
